@@ -17,10 +17,15 @@ export function ServiceBrand({ service }: { service: 'escuela' | 'radio' | 'spea
   return <img src={withBase(`/images/marca/${service}.png`)} alt={`Aprende a Emprender · ${labels[service]}`} width="112" height="112" className={`mb-6 h-28 w-28 rounded-full ${service === 'radio' ? 'object-cover' : 'object-contain'}`} />;
 }
 
-/** Logo redondo de una línea como enlace a su página (mismo recorte que `ServiceBrand`, con área táctil y foco visibles). */
-export function ServiceBrandLink({ service, label, onNavigate }: {
+/**
+ * Tarjeta de una línea de acción: logo redondo grande + nombre y descripción en texto real.
+ * El rótulo interno del logo (ESCUELA, SPEAKER, RADIO) mide ~2 % del alto del PNG y no se lee ni agrandado,
+ * así que el nombre y la explicación van como texto. Toda la tarjeta es el enlace.
+ */
+export function ServiceBrandLink({ service, label, description, onNavigate }: {
   service: 'escuela' | 'radio' | 'speaker' | 'networking';
   label: string;
+  description: string;
   onNavigate: () => void;
 }) {
   const route = { escuela: '/escuela', radio: '/radio', speaker: '/speaker', networking: '/escuela/conexiones-que-conectan' }[service];
@@ -31,18 +36,26 @@ export function ServiceBrandLink({ service, label, onNavigate }: {
         event.preventDefault();
         onNavigate();
       }}
-      className="group flex flex-col items-center gap-3 rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]"
+      className="group flex h-full flex-col items-center gap-5 rounded-sm p-4 text-center transition-colors hover:bg-[var(--color-paper)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]"
     >
-      <img
-        src={withBase(`/images/marca/${service}.png`)}
-        alt=""
-        width="144"
-        height="144"
-        loading="lazy"
-        className={`h-28 w-28 sm:h-36 sm:w-36 rounded-full transition-transform duration-150 group-hover:scale-105 ${service === 'radio' ? 'object-cover' : 'object-contain'}`}
-      />
-      <span className="min-h-11 inline-flex items-center text-sm font-semibold text-[var(--color-accent-strong)] underline-offset-4 group-hover:underline">
-        {label}
+      {/* Zoom 1,2 dentro del círculo: el PNG deja un margen vacío grande alrededor del logo. */}
+      <span className="block h-44 w-44 shrink-0 overflow-hidden rounded-full shadow-md sm:h-52 sm:w-52 lg:h-[280px] lg:w-[280px]">
+        <img
+          src={withBase(`/images/marca/${service}.png`)}
+          alt=""
+          width="280"
+          height="280"
+          loading="lazy"
+          className={`h-full w-full scale-[1.2] transition-transform duration-300 group-hover:scale-[1.28] motion-reduce:transition-none motion-reduce:group-hover:scale-[1.2] ${service === 'radio' ? 'object-cover' : 'object-contain'}`}
+        />
+      </span>
+      <span className="block">
+        <span className="block font-editorial text-2xl lg:text-[1.75rem] leading-tight text-[#171A17]">{label}</span>
+        <span className="mx-auto mt-2 block max-w-[28ch] text-sm sm:text-base leading-relaxed text-[#4A4D47]">{description}</span>
+        <span className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-strong)] group-hover:underline">
+          Conocer más <span aria-hidden="true">→</span>
+          <span className="sr-only"> sobre {label}</span>
+        </span>
       </span>
     </a>
   );

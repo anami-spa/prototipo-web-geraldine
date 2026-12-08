@@ -6,13 +6,17 @@ interface ScrollCarouselProps {
   label: string;
   children: ReactNode;
   className?: string;
+  /** Clases extra de cada diapositiva (p. ej. `[&>*]:h-full` para igualar la altura de las tarjetas). */
+  itemClassName?: string;
+  /** Cómo se anuncia cada diapositiva: «<slideLabel> 1 de 3». Por defecto, solo «1 de 3». */
+  slideLabel?: string;
 }
 
 /**
  * Carrusel horizontal con scroll-snap. Sin dependencias ni autoplay: se mueve con los botones,
  * con el dedo/rueda o con las flechas del teclado (la región es enfocable). Respeta movimiento reducido.
  */
-export function ScrollCarousel({ label, children, className = '' }: ScrollCarouselProps) {
+export function ScrollCarousel({ label, children, className = '', itemClassName = '', slideLabel }: ScrollCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -63,14 +67,15 @@ export function ScrollCarousel({ label, children, className = '' }: ScrollCarous
             key={index}
             role="group"
             aria-roledescription="diapositiva"
-            aria-label={`${index + 1} de ${items.length}`}
-            className="shrink-0 basis-[86%] snap-start sm:basis-[46%] lg:basis-[31.5%]"
+            aria-label={`${slideLabel ? `${slideLabel} ` : ''}${index + 1} de ${items.length}`}
+            className={`shrink-0 basis-[86%] snap-start sm:basis-[46%] lg:basis-[31.5%] ${itemClassName}`}
           >
             {item}
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-end gap-2">
+      {/* Si todo cabe en pantalla no hay nada que deslizar: se ocultan los botones. */}
+      <div className={`mt-3 items-center justify-end gap-2 ${canPrev || canNext ? 'flex' : 'hidden'}`}>
         {/* aria-disabled y no `disabled`: con `disabled` el botón enfocado al llegar al final pierde el foco hacia <body>. */}
         <button type="button" onClick={() => canPrev && scrollByPage(-1)} aria-disabled={!canPrev} className={buttonClass} aria-label={`${label}: anterior`}>
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
