@@ -5,14 +5,26 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  AudioLines,
+  CalendarDays,
   Check,
+  Clock,
+  Compass,
+  Handshake,
+  Hourglass,
+  Mail,
+  MessageCircle,
+  Mic,
   Pause,
+  PenLine,
   ChevronDown,
   ChevronUp,
   Menu,
   Play,
   Radio,
+  Users,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { EscuelaCatalogPage } from './components/EscuelaCatalogPage';
 import { photo } from './data/photos';
@@ -30,6 +42,8 @@ import { BookPage } from './components/BookPage';
 import { LegalPage } from './components/LegalPage';
 import { ESCUELA_CARDS, RoutePath, SERVICE_DETAILS, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
 import { latestPosts, postBySlug } from './data/blogPosts';
+import { testimoniosActivos } from './data/testimonials';
+import { ScrollCarousel } from './components/ScrollCarousel';
 import { withBase, stripBase } from './lib/base';
 
 const MARQUEE_ITEMS = [
@@ -46,6 +60,52 @@ const MARQUEE_ITEMS = [
  * Falta el 4.º punto («Me da pudor salir a vender y…»): quedó cortado en la captura; no se completa por ella.
  */
 // Texto de Geraldine (v2, 7-dic-2026): «La respuesta está en su retina emprendedora, habilidad que te permitirá:».
+// «¿Cómo trabajo?»: cada producto de la Escuela tiene su propia llamada a la acción (v3, 8-dic-2026).
+// Las etiquetas salen de los textos ya aprobados de cada ficha; «punto de partida» y la línea guía son propuestas a aprobar.
+const ESCUELA_PRODUCTOS: {
+  route: RoutePath;
+  title: string;
+  icon: LucideIcon;
+  format: string;
+  detail?: string;
+  cta: string;
+  primary?: boolean;
+}[] = [
+  {
+    route: '/escuela/diagnostico',
+    title: 'Sesión Diagnóstica',
+    icon: Compass,
+    format: '60 min · punto de partida',
+    detail: 'Revisión estratégica para detectar dónde se traba hoy tu discurso o tu oferta.',
+    cta: 'Reservar mi sesión',
+    primary: true,
+  },
+  {
+    route: '/escuela/narrativa-comercial',
+    title: 'Narrativa Comercial',
+    icon: PenLine,
+    format: 'Sesión estratégica + guion listo para usar + 7 días de WhatsApp SOS',
+    cta: 'Ver cómo funciona',
+  },
+  {
+    route: '/escuela/vender-sin-vender',
+    title: 'Vender sin Vender',
+    icon: Users,
+    format: 'Curso grupal intensivo · 30 días de acompañamiento por WhatsApp',
+    detail: 'Próxima cohorte: fecha por confirmar',
+    cta: 'Ver programa y fechas',
+  },
+  {
+    route: '/escuela/conexiones-que-conectan',
+    title: 'Conexiones que Conectan',
+    icon: Handshake,
+    format: 'Taller de networking presencial en Concepción',
+    cta: 'Ver el taller',
+  },
+];
+
+const SPEAKER_TEMAS = ['Problema Real del Cliente', 'Experiencia del Cliente', 'Ruta Emprendedora'];
+
 const RETINA_BENEFICIOS = [
   'Generar una conexión auténtica y genuina.',
   'Identificar el problema REAL de tu cliente.',
@@ -57,30 +117,6 @@ const MISION_DICHOS = [
   'Me interesa recuperar al cliente que pasó, compró y volvió más.',
   'Quiero mejorar el rango de mis ventas.',
   'Quiero tener más clientes.',
-];
-
-const TESTIMONIALS = [
-  {
-    name: 'Valeria Arancibia',
-    role: 'Terapeuta, Barras Access y Tarot',
-    quote:
-      'Como terapeuta, antes me costaba mucho ofrecer mis servicios. Sin embargo, desde que aplico el enfoque de la Retina, todo cambió: cuando alguien me pregunta qué hago, se lo explico desde su propio problema y usando sus mismas palabras. Ahora la conversación fluye de forma natural, orgánica y sin ninguna presión.',
-    shift: 'Testimonio real, publicado en geraldinemanriquez.com',
-  },
-  {
-    name: 'Ignacio Neira',
-    role: 'Agencia de Marketing',
-    quote:
-      'Antes era una persona insegura, llena de miedos. Sentía que vender no era para mí. Hasta que aprendí a escuchar de verdad a mis clientes y a usar su propia información para mostrarles cómo podía ayudarlos. Empecé a generar ventas de forma natural, sin presionar, sin sentirme incómodo.',
-    shift: 'Testimonio real, publicado en geraldinemanriquez.com',
-  },
-  {
-    name: 'Javiera Flores',
-    role: '@ritualestetica.cl',
-    quote:
-      'Antes me sentía perdida con mis ventas y desconectada de mis clientes. Con el acompañamiento de Geri y su método, aprendí a usar las palabras reales de mis clientas para vender. Eso marcó una gran diferencia: comencé a concretar más ventas y a mantenerlas en el tiempo.',
-    shift: 'Testimonio real, publicado en geraldinemanriquez.com',
-  },
 ];
 
 const QUICK_DIAGNOSTIC_QUESTIONS = [
@@ -688,14 +724,14 @@ export default function App() {
                 <h2 id="lineas-title" className="text-center font-editorial text-2xl sm:text-3xl text-[#171A17]">
                   Tres líneas de acción de Aprende a Emprender
                 </h2>
-                <ul className="mt-8 flex flex-wrap items-start justify-center gap-8 sm:gap-14">
+                <ul className="mx-auto mt-10 grid max-w-[1100px] grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4 lg:gap-8">
                   {([
-                    { service: 'escuela', route: '/escuela', label: 'Escuela de Ventas' },
-                    { service: 'speaker', route: '/speaker', label: 'Speaker y Eventos' },
-                    { service: 'radio', route: '/radio', label: 'Radio' },
+                    { service: 'escuela', route: '/escuela', label: 'Escuela de Ventas', description: 'Programas prácticos para vender sin presionar.' },
+                    { service: 'speaker', route: '/speaker', label: 'Speaker y Eventos', description: 'Conferencias y talleres presenciales para equipos y comunidades.' },
+                    { service: 'radio', route: '/radio', label: 'Radio', description: 'Programa radial lunes, miércoles y viernes de 18:00 a 19:00.' },
                   ] as const).map((linea) => (
                     <li key={linea.service}>
-                      <ServiceBrandLink service={linea.service} label={linea.label} onNavigate={() => navigateTo(linea.route)} />
+                      <ServiceBrandLink service={linea.service} label={linea.label} description={linea.description} onNavigate={() => navigateTo(linea.route)} />
                     </li>
                   ))}
                 </ul>
@@ -774,104 +810,69 @@ export default function App() {
                     Rediversas y Openbeauchef, no un servicio pagado. Pendiente de
                     confirmar con la pregunta 7 del brief de WhatsApp (ver T2.4) */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                  {/* COLUMNA 01: ESCUELA DE VENTAS */}
-                  <article className="flex flex-col justify-between overflow-hidden bg-[#18221D] border border-[#2C3A32] rounded-sm p-6 sm:p-8">
-                    <div>
-                      <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
-                        <ResilientImage
-                          {...photo('esc-aula-card')}
-                          sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
-                          loading="lazy"
-                          decoding="async"
-                          fallbackTitle="Escuela de Ventas"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-[#2C3A32]">
-                        <span className="font-tabular text-xs text-[#9BA39D]">
-                          Pago online con Flow
-                        </span>
-                      </div>
-
-                      <h3 className="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] mb-3 tracking-[0.01em]">
-                        Escuela de Ventas
-                      </h3>
-                      <p className="text-sm text-[#C4C0B6] leading-relaxed mb-6 tracking-[0.01em]">
-                        Programas prácticos para traducir tu servicio al lenguaje de tu cliente
-                        ideal y dominar un proceso de venta claro.
-                      </p>
-
-                      {/* Program items inside Column 01 (Now clickable to their full service detail route!) */}
-                      <div className="space-y-5 border-t border-[#2C3A32] pt-5">
-                        {/* Item 1: Sesión Diagnóstica */}
-                        <div className="pb-5 border-b border-[#26332B]">
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/escuela/diagnostico')}
-                              className="inline-flex min-h-11 items-center rounded-sm bg-[var(--color-accent-fill)] px-4 font-semibold text-sm text-[#121A16] text-left transition-colors hover:brightness-95 cursor-pointer"
-                            >
-                              Sesión Diagnóstica →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
-                            Revisión estratégica de 60 min para detectar dónde se traba hoy tu
-                            discurso o tu oferta.
-                          </p>
-                        </div>
-
-                        {/* Item 2: Narrativa Comercial */}
-                        <div className="pb-5 border-b border-[#26332B]">
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/escuela/narrativa-comercial')}
-                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
-                            >
-                              Narrativa Comercial →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-1.5 leading-relaxed">
-                            Sesión estratégica + guion listo para usar + 7 días WhatsApp SOS.
-                          </p>
-                        </div>
-
-                        {/* Item 3: Vender sin Vender */}
-                        <div className="pb-5 border-b border-[#26332B]">
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/escuela/vender-sin-vender')}
-                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
-                            >
-                              Vender sin Vender →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
-                            Curso grupal intensivo + 30 días de acompañamiento por WhatsApp.
-                          </p>
-                          <p className="font-tabular text-xs text-[#E6E2D8]">Próxima cohorte: fecha por confirmar</p>
-                        </div>
-
-                        {/* Item 4: Conexiones que Conectan (es parte de la Escuela, v2 de Geraldine) */}
-                        <div>
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/escuela/conexiones-que-conectan')}
-                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
-                            >
-                              Conexiones que Conectan →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
-                            Taller de Networking presencial en Concepción. Revisa los detalles en su ficha.
-                          </p>
-                        </div>
-                      </div>
+                  {/* COLUMNA 01: ESCUELA DE VENTAS (acento naranja del logo de la Escuela) */}
+                  <article className="relative flex flex-col overflow-hidden bg-[#18221D] border border-[#2C3A32] rounded-sm p-6 sm:p-8">
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1 bg-[#EC9330]" />
+                    <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
+                      <ResilientImage
+                        {...photo('esc-aula-card')}
+                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
+                        loading="lazy"
+                        decoding="async"
+                        fallbackTitle="Escuela de Ventas"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#2C3A32]">
+                      <span className="font-tabular text-xs text-[#9BA39D]">Pago online con Flow</span>
                     </div>
 
-                    <div className="mt-8 pt-5 border-t border-[#2C3A32]">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] mb-3 tracking-[0.01em]">Escuela de Ventas</h3>
+                    <p className="text-sm text-[#C4C0B6] leading-relaxed mb-6 tracking-[0.01em]">
+                      Programas prácticos para traducir tu servicio al lenguaje de tu cliente ideal y dominar un proceso de venta claro.
+                    </p>
+
+                    <ul className="space-y-3">
+                      {ESCUELA_PRODUCTOS.map((producto) => {
+                        const Icono = producto.icon;
+                        return (
+                          <li
+                            key={producto.route}
+                            className={`flex flex-col gap-4 rounded-sm border p-4 sm:flex-row sm:items-center ${
+                              producto.primary ? 'border-[#EC9330]/60 bg-[#1F2A23]' : 'border-[#2C3A32] bg-[#1B2620]'
+                            }`}
+                          >
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EC9330]/15 text-[#F2A950]">
+                              <Icono className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                            <div className="flex-1">
+                              <h4 className="font-semibold text-base text-[#F4F1EA]">{producto.title}</h4>
+                              <p className="mt-0.5 text-sm leading-relaxed text-[#B6B2A8]">{producto.format}</p>
+                              {producto.detail && (
+                                <p className={`mt-1 text-sm leading-relaxed ${producto.primary ? 'text-[#C4C0B6]' : 'font-tabular text-xs text-[#E6E2D8]'}`}>
+                                  {producto.detail}
+                                </p>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => navigateTo(producto.route)}
+                              className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
+                                producto.primary
+                                  ? 'bg-[var(--color-accent-fill)] text-[#121A16] hover:brightness-95'
+                                  : 'border border-[#495A4F] text-[#F4F1EA] hover:border-[var(--color-accent-fill)] hover:text-[var(--color-accent-fill)]'
+                              }`}
+                            >
+                              {producto.cta}
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    <div className="mt-auto pt-6">
+                      <p className="mb-3 text-sm text-[#C4C0B6]">¿No sabes por cuál partir? Empieza por la Sesión Diagnóstica.</p>
                       <button
                         type="button"
                         onClick={() => navigateTo('/escuela')}
@@ -883,58 +884,72 @@ export default function App() {
                     </div>
                   </article>
 
-                  {/* COLUMNA 02: SPEAKER & EVENTOS */}
+                  {/* COLUMNA 02: SPEAKER & EVENTOS (acento turquesa del logo de Speaker) */}
                   <article
                     id="speaker"
-                    className="scroll-mt-20 flex flex-col justify-between overflow-hidden bg-[#18221D] border border-[#2C3A32] rounded-sm p-6 sm:p-8"
+                    className="relative scroll-mt-20 flex flex-col overflow-hidden bg-[#18221D] border border-[#2C3A32] rounded-sm p-6 sm:p-8"
                   >
-                    <div>
-                      <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
-                        <ResilientImage
-                          {...photo('spk-auditorio-card')}
-                          sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
-                          loading="lazy"
-                          decoding="async"
-                          fallbackTitle="Speaker y Eventos"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-[#2C3A32]">
-                        <span className="font-tabular text-xs text-[#9BA39D]">
-                          Chile y Latam
-                        </span>
-                      </div>
-
-                      <h3 className="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] mb-3 tracking-[0.01em]">
-                        Speaker &amp; Eventos
-                      </h3>
-                      <p className="text-sm text-[#C4C0B6] leading-relaxed mb-6 tracking-[0.01em]">
-                        Instancias presenciales de formación corporativa y articulación de redes de
-                        negocios.
-                      </p>
-
-                      <div className="space-y-5 border-t border-[#2C3A32] pt-5">
-                        {/* Relatorías y Conferencias («Conexiones que Conectan» pasó a Escuela, pedido de Geraldine v2) */}
-                        <div>
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/speaker')}
-                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
-                            >
-                              Relatorías y Conferencias →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
-                            Conferencias sobre <strong>Problema Real del Cliente</strong>,{' '}
-                            <strong>Experiencia del Cliente</strong> y{' '}
-                            <strong>Ruta Emprendedora</strong>.
-                          </p>
-                        </div>
-                      </div>
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1 bg-[#68B8C4]" />
+                    <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
+                      <ResilientImage
+                        {...photo('spk-auditorio-card')}
+                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
+                        loading="lazy"
+                        decoding="async"
+                        fallbackTitle="Speaker y Eventos"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#2C3A32]">
+                      <span className="font-tabular text-xs text-[#9BA39D]">Chile y Latam</span>
                     </div>
 
-                    <div className="mt-8 pt-5 border-t border-[#2C3A32] flex flex-col gap-2.5">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] mb-3 tracking-[0.01em]">Speaker &amp; Eventos</h3>
+                    <p className="text-sm text-[#C4C0B6] leading-relaxed mb-6 tracking-[0.01em]">
+                      Instancias presenciales de formación corporativa y articulación de redes de negocios.
+                    </p>
+
+                    <div className="rounded-sm border border-[#2C3A32] bg-[#1B2620] p-4">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#68B8C4]/15 text-[#7CCAD6]">
+                          <Mic className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h4 className="font-semibold text-base text-[#F4F1EA]">Relatorías y Conferencias</h4>
+                      </div>
+                      <p className="mt-3 text-sm text-[#B6B2A8]">Temas de conferencia:</p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {SPEAKER_TEMAS.map((tema) => (
+                          <li key={tema} className="rounded-full border border-[#68B8C4]/50 px-3 py-1.5 text-sm font-semibold text-[#F4F1EA]">
+                            {tema}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <ul className="mt-4 grid min-h-[170px] flex-1 grid-cols-2 gap-3">
+                      {(['spk-g-publico', 'spk-g-ecosistema-grupo'] as const).map((id) => (
+                        <li key={id} className="overflow-hidden rounded-sm border border-[#2C3A32] bg-[#121A16]">
+                          <ResilientImage
+                            {...photo(id)}
+                            sizes="(min-width: 1024px) 280px, 44vw"
+                            loading="lazy"
+                            decoding="async"
+                            fallbackTitle="Conferencia"
+                            className="h-full w-full object-cover"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-col gap-2.5 pt-6">
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('/contacto')}
+                        className="w-full inline-flex min-h-11 items-center justify-between px-4 py-3 text-xs sm:text-sm font-semibold text-[#121A16] bg-[var(--color-accent-fill)] hover:bg-[#E2B46B] rounded-sm transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>Cotizar una conferencia</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => navigateTo('/speaker')}
@@ -949,7 +964,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* 6. TESTIMONIOS REALES (3 TARJETAS) */}
+            {/* 6. TESTIMONIOS REALES: slider manual, admite más de 3 (src/data/testimonials.ts) */}
             <section
               aria-labelledby="testimonios-heading"
               className="py-16 lg:py-24 bg-[var(--color-paper)] border-b border-[#DEDAD0]"
@@ -971,15 +986,15 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                  {TESTIMONIALS.map((item, index) => (
+                <ScrollCarousel label="Testimonios de clientes" slideLabel="Testimonio" itemClassName="[&>*]:h-full" className="[&>div:first-child]:gap-6">
+                  {testimoniosActivos().map((item) => (
                     <article
-                      key={item.name}
+                      key={item.id}
                       className="flex flex-col justify-between bg-[var(--color-surface)] border border-[#DCD7CA] rounded-sm p-6 sm:p-8"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 text-xs font-tabular text-[#676A63] pb-4 mb-6 border-b border-[#E6E2D6]">
-                          <span>{item.shift}</span>
+                          <span>{item.source}</span>
                         </div>
 
                         <blockquote className="mb-8">
@@ -996,26 +1011,40 @@ export default function App() {
                       </footer>
                     </article>
                   ))}
-                </div>
+                </ScrollCarousel>
               </div>
             </section>
 
-            {/* 7. BANDA DE RADIO: "APRENDE A EMPRENDER" */}
+            {/* 7. BANDA DE RADIO: "APRENDE A EMPRENDER" (v3: más gráfica, con íconos y galería de fotos del estudio) */}
             <section
               id="radio"
               className="scroll-mt-16 py-16 lg:py-24 bg-[var(--color-night)] text-[#F6F3EC] border-b border-[#26312B]"
             >
               <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-                <div className="flex flex-wrap items-center gap-4 pb-6 mb-10 border-b border-[#26312B] text-sm text-[#D9CBB8]">
-                  <Radio className="w-4 h-4 text-[var(--color-accent-fill)]" aria-hidden="true" />
-                  <div>
-                    <span>Lunes - Miércoles - Viernes</span>
-                    <span aria-hidden="true"> · </span>
-                    <span className="text-[var(--color-accent-fill)] font-semibold">18:00 a 19:00 hrs</span>
-                  </div>
+                {/* Cabecera «al aire»: insignia con punto pulsante, ecualizador y horario como chips. */}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pb-6 mb-10 border-b border-[#26312B]">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#C4372F] px-3.5 py-1.5 text-xs font-bold tracking-[0.12em] text-white">
+                    <span className="radio-onair-dot h-2 w-2 rounded-full bg-white" aria-hidden="true" />
+                    AL AIRE
+                  </span>
+                  <span className="radio-eq text-[var(--color-accent-fill)]" aria-hidden="true">
+                    <span /><span /><span /><span /><span />
+                  </span>
+                  <ul className="flex flex-wrap items-center gap-2" aria-label="Días de emisión">
+                    {['Lunes', 'Miércoles', 'Viernes'].map((dia) => (
+                      <li key={dia} className="inline-flex items-center gap-1.5 rounded-full border border-[#3A4A41] px-3 py-1.5 text-sm text-[#E4DCCB]">
+                        <CalendarDays className="h-3.5 w-3.5 text-[var(--color-accent-fill)]" aria-hidden="true" />
+                        {dia}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-fill)]">
+                    <Clock className="h-4 w-4" aria-hidden="true" />
+                    18:00 a 19:00 hrs
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                   <div className="lg:col-span-7">
                     <h2
                       className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#F6F3EC] mb-4 tracking-[0.01em]"
@@ -1023,51 +1052,56 @@ export default function App() {
                     >
                       Programa Radial “Aprende a Emprender”
                     </h2>
-                    <p className="text-base sm:text-lg text-[#D6D0C6] leading-relaxed max-w-[60ch] mb-6 tracking-[0.01em]">
+                    <p className="text-base sm:text-lg text-[#D6D0C6] leading-relaxed max-w-[60ch] mb-8 tracking-[0.01em]">
                       Tres veces por semana, en los micrófonos de{' '}
                       <strong className="text-[#F6F3EC]">Radio Femenina de Concepción</strong>
                       , conversamos sin libreto con emprendedores, profesionales y líderes locales
                       sobre los desafíos reales de sacar adelante un negocio.
                     </p>
 
-                    <div className="p-5 bg-[var(--color-night-raised)] border border-[#2C3A32] rounded-sm mb-8">
-                      <p className="font-editorial text-xl sm:text-2xl text-[#F6F3EC]">
-                        +150 invitados entrevistados, hoy con 2 meses de lista de espera.
-                      </p>
-                    </div>
+                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 mb-6">
+                      {[
+                        { icon: Mic, valor: '3', texto: 'emisiones por semana' },
+                        { icon: Users, valor: '+150', texto: 'invitados entrevistados' },
+                        { icon: AudioLines, valor: SITE_LINKS.radioAlcance.split(' ')[0], texto: SITE_LINKS.radioAlcance.split(' ').slice(1).join(' ') },
+                      ].map((dato) => (
+                        <li key={dato.texto} className="rounded-sm border border-[#2C3A32] bg-[var(--color-night-raised)] p-4">
+                          <dato.icon className="mb-3 h-6 w-6 text-[var(--color-accent-fill)]" aria-hidden="true" />
+                          <div className="font-editorial text-2xl sm:text-[1.65rem] leading-none text-[#F6F3EC]">{dato.valor}</div>
+                          <div className="mt-2 text-sm leading-snug text-[#BFB7AC]">{dato.texto}</div>
+                        </li>
+                      ))}
+                    </ul>
 
-                    <div className="bg-[var(--color-night-raised)] border border-[#2C3A32] rounded-sm p-6">
-                      <p className="max-w-[56ch] text-sm text-[#BFB7AC] mb-5 leading-relaxed">
-                        Alcance real: {SITE_LINKS.radioAlcance}.
-                        Escucha las entrevistas y conoce los planes de auspicio PYME y Empresa en
-                        la página oficial del programa.
-                      </p>
+                    <p className="mb-8 inline-flex items-center gap-3 rounded-sm bg-[var(--color-accent-fill)] px-4 py-3 text-sm sm:text-base font-semibold text-[#171A17]">
+                      <Hourglass className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      Hoy, con 2 meses de lista de espera para ser invitado.
+                    </p>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <a
-                          href={SITE_LINKS.radioYouTubePlaylist}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#171A17] bg-[var(--color-accent-fill)] hover:bg-[#E3B56C] rounded-sm transition-colors duration-150 whitespace-nowrap"
-                        >
-                          <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
-                          <span>Ver capítulos en YouTube</span>
-                        </a>
-
-                        <button
-                          type="button"
-                          onClick={() => navigateTo('/radio')}
-                          className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--color-accent-fill)] hover:underline cursor-pointer"
-                        >
-                          <span>Ver planes de auspicio y cómo participar →</span>
-                        </button>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={SITE_LINKS.radioYouTubePlaylist}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#171A17] bg-[var(--color-accent-fill)] hover:bg-[#E3B56C] rounded-sm transition-colors duration-150 whitespace-nowrap"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
+                        <span>Escuchar capítulos en YouTube</span>
+                        <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('/radio')}
+                        className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--color-accent-fill)] hover:underline cursor-pointer"
+                      >
+                        <span>Ver planes de auspicio y cómo participar →</span>
+                      </button>
                     </div>
                   </div>
 
                   <div className="lg:col-span-5">
                     <figure>
-                      <div className="relative overflow-hidden rounded-sm border border-[#2C3A32] bg-[var(--color-night-raised)] aspect-[16/9] lg:aspect-[4/3]">
+                      <div className="relative overflow-hidden rounded-sm border border-[#2C3A32] bg-[var(--color-night-raised)] aspect-[16/10]">
                         <ResilientImage
                           {...photo('home-radio')}
                           sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 92vw"
@@ -1076,17 +1110,32 @@ export default function App() {
                           fallbackTitle="Radio Femenina de Concepción"
                           className="w-full h-full object-cover"
                         />
+                        <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-sm bg-[#171A17]/90 px-3 py-1.5 font-tabular text-sm font-semibold text-[var(--color-accent-fill)]">
+                          <Radio className="h-4 w-4" aria-hidden="true" />
+                          96.7 FM
+                        </span>
                         {/* Capa ≥75 % de #171A17 detrás del texto: sostiene 4,5:1 (también el dorado) sobre cualquier foto. */}
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171A17]/92 via-[#171A17]/80 via-60% to-transparent px-5 pb-5 pt-16 text-[#F6F3EC]">
-                          <div className="font-editorial text-lg">
-                            Radio Femenina de Concepción · 44 años al aire
-                          </div>
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171A17]/92 via-[#171A17]/80 via-60% to-transparent px-5 pb-4 pt-14 text-[#F6F3EC]">
+                          <div className="font-editorial text-lg">Radio Femenina de Concepción · 44 años al aire</div>
                         </div>
                       </div>
-                      <figcaption className="mt-2.5 text-xs text-[#A89F94] font-tabular">
-                        Estudio de transmisión · Concepción
-                      </figcaption>
+                      <figcaption className="sr-only">Estudio de transmisión · Concepción</figcaption>
                     </figure>
+                    <ul className="mt-3 grid grid-cols-3 gap-3">
+                      {(['radio-hero', 'aus-pyme-hero', 'aus-empresa-hero'] as const).map((id) => (
+                        <li key={id} className="aspect-[4/3] overflow-hidden rounded-sm border border-[#2C3A32] bg-[var(--color-night-raised)]">
+                          <ResilientImage
+                            {...photo(id)}
+                            sizes="(min-width: 1024px) 160px, 30vw"
+                            loading="lazy"
+                            decoding="async"
+                            fallbackTitle="Estudio de radio"
+                            className="h-full w-full object-cover"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2.5 text-xs text-[#A89F94] font-tabular">Estudio de transmisión · Concepción</p>
                   </div>
                 </div>
               </div>
@@ -1153,35 +1202,53 @@ export default function App() {
       </main>
 
       {/* 9. FOOTER COMPLETO CON NAVEGACIÓN A TODAS LAS PÁGINAS */}
-      <footer className={`${isLanding ? 'hidden' : ''} bg-[#121A16] text-[#D8D4C9] py-12 lg:py-16`}>
+      <footer className={`${isLanding ? 'hidden' : ''} bg-[#121A16] text-[#D8D4C9] pt-10 pb-24 md:py-10 lg:py-12`}>
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#26312B] items-start">
-            {/* Brand Column */}
-            <div className="md:col-span-4">
+          {/* v3: los enlaces van en columnas (Páginas 4 + 4) para que su alto iguale al de la marca; cada enlace conserva 44 px de alto táctil. */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-10 pb-8 border-b border-[#26312B] items-start">
+            {/* Marca */}
+            <div className="md:col-span-6 lg:col-span-4">
               <a href={withBase("/")} onClick={(event) => { event.preventDefault(); navigateTo('/'); }} aria-label="Geraldine Manríquez — Volver al inicio" className="inline-flex min-h-11 bg-[var(--color-paper)] p-3 mb-4 rounded-sm">
                 <GeraldineLogo />
               </a>
-              <p className="text-xs sm:text-sm text-[#9DA49E] max-w-[40ch] leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-[#9DA49E] max-w-[40ch] leading-relaxed">
                 Coach de ventas y narrativa comercial para emprendedores, terapeutas, coaches y
                 profesionales independientes.
               </p>
-              <a
-                href="mailto:hola@geraldinemanriquez.com"
-                className="font-tabular text-xs text-[var(--color-accent-fill)] hover:underline"
-              >
-                hola@geraldinemanriquez.com
-              </a>
             </div>
 
-            {/* Mapa del Sitio */}
-            <div className="md:col-span-4 grid grid-cols-2 gap-4">
+            {/* Redes y contacto */}
+            <div className="md:col-span-6 lg:col-span-3 lg:order-3">
+              <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-3">
+                REDES &amp; CONTACTO
+              </div>
+              <SocialLinks variant="footer" />
+              <ul className="mt-3 space-y-1">
+                <li>
+                  <a href={`mailto:${SITE_LINKS.email}`} className="gap-2 font-tabular text-xs sm:text-sm text-[var(--color-accent-fill)] hover:underline">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {SITE_LINKS.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={SITE_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="gap-2 text-xs sm:text-sm hover:text-white">
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Escríbeme por WhatsApp
+                    <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Mapa del sitio */}
+            <div className="md:col-span-12 lg:col-span-5 lg:order-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
               <div>
-                <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-3">PÁGINAS</div>
-                <ul className="space-y-2 text-xs sm:text-sm">
+                <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-2">PÁGINAS</div>
+                <ul className="grid grid-flow-col grid-rows-4 gap-x-6 text-xs sm:text-sm">
                   {navItems.map((item) => (
                     <li key={item.route}>
                       <a
-                        href={item.route}
+                        href={withBase(item.route)}
                         onClick={(e) => {
                           e.preventDefault();
                           navigateTo(item.route);
@@ -1196,70 +1263,33 @@ export default function App() {
               </div>
 
               <div>
-                <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-3">FICHAS ESCUELA</div>
-                <ul className="space-y-2 text-xs sm:text-sm">
-                  <li>
-                    <a
-                      href={withBase("/escuela/diagnostico")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo('/escuela/diagnostico');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Diagnóstico Comercial
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={withBase("/escuela/narrativa-comercial")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo('/escuela/narrativa-comercial');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Narrativa Comercial
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={withBase("/escuela/vender-sin-vender")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo('/escuela/vender-sin-vender');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Vender sin Vender
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={withBase("/escuela/conexiones-que-conectan")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo('/escuela/conexiones-que-conectan');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Conexiones que Conectan
-                    </a>
-                  </li>
+                <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-2">FICHAS ESCUELA</div>
+                <ul className="text-xs sm:text-sm">
+                  {([
+                    ['/escuela/diagnostico', 'Diagnóstico Comercial'],
+                    ['/escuela/narrativa-comercial', 'Narrativa Comercial'],
+                    ['/escuela/vender-sin-vender', 'Vender sin Vender'],
+                    ['/escuela/conexiones-que-conectan', 'Conexiones que Conectan'],
+                  ] as const).map(([route, label]) => (
+                    <li key={route}>
+                      <a
+                        href={withBase(route)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo(route);
+                        }}
+                        className="hover:text-white transition-colors"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
-
-            {/* Social Channels (Exact 6 networks required) */}
-            <div className="md:col-span-4">
-              <div className="font-tabular text-xs text-[var(--color-accent-fill)] mb-3">
-                REDES &amp; CANALES OFICIALES
-              </div>
-              <SocialLinks variant="footer" />
-            </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9DA49E] font-tabular">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9DA49E] font-tabular">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span>© Geraldine Manríquez</span>
               <a href={withBase("/privacidad")} onClick={(e) => { e.preventDefault(); navigateTo('/privacidad'); }} className="hover:text-white">Privacidad</a>
