@@ -17,6 +17,37 @@ export function ServiceBrand({ service }: { service: 'escuela' | 'radio' | 'spea
   return <img src={withBase(`/images/marca/${service}.png`)} alt={`Aprende a Emprender · ${labels[service]}`} width="112" height="112" className={`mb-6 h-28 w-28 rounded-full ${service === 'radio' ? 'object-cover' : 'object-contain'}`} />;
 }
 
+/** Logo redondo de una línea como enlace a su página (mismo recorte que `ServiceBrand`, con área táctil y foco visibles). */
+export function ServiceBrandLink({ service, label, onNavigate }: {
+  service: 'escuela' | 'radio' | 'speaker' | 'networking';
+  label: string;
+  onNavigate: () => void;
+}) {
+  const route = { escuela: '/escuela', radio: '/radio', speaker: '/speaker', networking: '/escuela/conexiones-que-conectan' }[service];
+  return (
+    <a
+      href={withBase(route)}
+      onClick={(event) => {
+        event.preventDefault();
+        onNavigate();
+      }}
+      className="group flex flex-col items-center gap-3 rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]"
+    >
+      <img
+        src={withBase(`/images/marca/${service}.png`)}
+        alt=""
+        width="144"
+        height="144"
+        loading="lazy"
+        className={`h-28 w-28 sm:h-36 sm:w-36 rounded-full transition-transform duration-150 group-hover:scale-105 ${service === 'radio' ? 'object-cover' : 'object-contain'}`}
+      />
+      <span className="min-h-11 inline-flex items-center text-sm font-semibold text-[var(--color-accent-strong)] underline-offset-4 group-hover:underline">
+        {label}
+      </span>
+    </a>
+  );
+}
+
 export function EcosistemaBiobioLogo() {
   const titleId = useId();
   return (

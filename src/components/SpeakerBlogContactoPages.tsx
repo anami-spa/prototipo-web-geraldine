@@ -11,7 +11,6 @@ import {
   Mic,
   Users,
 } from 'lucide-react';
-import { BLOG_POSTS } from '../data/blogPosts';
 import { RoutePath, SITE_LINKS, SPEAKER_GALLERY } from '../data/siteContent';
 import { photo } from '../data/photos';
 import { ResilientImage } from './ResilientImage';
@@ -450,89 +449,6 @@ export function SpeakerPage({ onNavigate }: SpeakerPageProps) {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function BlogPage() {
-  return (
-    <div className="bg-[var(--color-paper)] text-[#171A17]">
-      <section className="py-14 lg:py-20 border-b border-[#DEDAD0]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[#171A17] mb-4">
-            Artículos sobre Ventas y Narrativa Comercial
-          </h1>
-
-          <p className="text-base sm:text-lg text-[#383B36] max-w-[64ch] leading-relaxed">
-            Ideas y experiencias publicadas por Geraldine en su sitio.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24 border-b border-[#DEDAD0]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          {BLOG_POSTS.length > 0 ? (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {BLOG_POSTS.map((post) => (
-                <article
-                  key={post.slug}
-                  className="bg-[var(--color-surface)] border border-[#D5CFC2] rounded-sm overflow-hidden flex flex-col"
-                >
-                  {post.image && (
-                    <div className="aspect-[4/3] overflow-hidden bg-[#EAE6DC] border-b border-[#D5CFC2]">
-                      <ResilientImage
-                        src={post.image}
-                        alt={`Imagen relacionada con el artículo: ${post.title}`}
-                        fallbackTitle={post.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  )}
-
-                  <div className="p-6 sm:p-7 flex flex-1 flex-col">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-tabular text-[#4A4D47] mb-3">
-                      {post.category && (
-                        <span className="text-[var(--color-accent)] font-semibold">
-                          {post.category}
-                        </span>
-                      )}
-                      <time dateTime={post.date}>
-                        {new Intl.DateTimeFormat('es-CL', {
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric',
-                        }).format(new Date(post.date))}
-                      </time>
-                    </div>
-
-                    <h2 className="font-editorial text-xl sm:text-2xl text-[#171A17] mb-3 leading-snug">
-                      {post.title}
-                    </h2>
-
-                    <p className="text-sm text-[#383B36] leading-relaxed mb-6">{post.excerpt}</p>
-
-                    <a
-                      href={post.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Leer “${post.title}” en el sitio de Geraldine; se abre en una pestaña nueva`}
-                      className="inline-flex min-h-11 items-center gap-2 mt-auto text-sm font-semibold text-[var(--color-accent)] underline underline-offset-2 decoration-1 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
-                    >
-                      <span>Leer artículo</span>
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="max-w-[64ch] rounded-sm border border-[#767166] bg-[var(--color-surface)] p-6 text-base leading-relaxed text-[#383B36]">
-              Los artículos están pendientes de publicación en esta vista del prototipo.
-            </p>
-          )}
         </div>
       </section>
     </div>

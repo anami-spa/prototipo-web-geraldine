@@ -13,6 +13,7 @@ export type RoutePath =
   | '/radio/auspicio-empresa'
   | '/speaker'
   | '/blog'
+  | `/blog/${string}`
   | '/libro'
   | '/privacidad'
   | '/terminos'
@@ -79,7 +80,7 @@ export const ESCUELA_CARDS: {
 }[] = [
   {
     slug: '/escuela/diagnostico',
-    image: 'esc-diagnostica',
+    image: 'esc-diagnostica-mesa',
     index: '01',
     title: 'Sesión Diagnóstica',
     hook: '“¿Tienes mentorías pero sigues estancada? No es falta de capacidad, es falta de claridad.”',
@@ -90,7 +91,7 @@ export const ESCUELA_CARDS: {
   },
   {
     slug: '/escuela/narrativa-comercial',
-    image: 'esc-narrativa',
+    image: 'esc-narrativa-mesa',
     index: '02',
     title: 'Narrativa Comercial',
     hook: '“¿Te preguntan a qué te dedicas y te cuesta encontrar las palabras?”',
@@ -101,7 +102,7 @@ export const ESCUELA_CARDS: {
   },
   {
     slug: '/escuela/vender-sin-vender',
-    image: 'esc-vender',
+    image: 'esc-vender-aula',
     index: '03',
     title: 'Vender sin Vender (curso grupal)',
     hook: '“El curso práctico para personas emprendedoras que quieren vender sin forzar, conectar sin manipular y cerrar con confianza.”',
@@ -112,7 +113,7 @@ export const ESCUELA_CARDS: {
   },
   {
     slug: '/escuela/conexiones-que-conectan',
-    image: 'esc-conexiones',
+    image: 'esc-conexiones-red',
     index: '04',
     title: 'Networking: Conexiones que Conectan',
     hook: '“10º Taller de Networking presencial en Concepción para emprendedores, terapeutas, coaches y profesionales independientes.”',
@@ -590,7 +591,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     primaryCta: { label: 'Encuentra tu programa', route: '/escuela' },
     secondaryCta: { label: 'Conoce a Geraldine', route: '/sobre-mi' },
     image: {
-      photo: 'home-hero-retina',
+      photo: 'home-hero-mentoring',
       quote: '“Vender no es convencer, es ayudar a decidir.”',
       caption: 'Geraldine Manríquez',
     },
@@ -632,11 +633,11 @@ export interface SpeakerGalleryItem {
 
 export const SPEAKER_GALLERY: SpeakerGalleryItem[] = [
   { photo: 'spk-g-escenario', title: 'En el escenario' },
-  { photo: 'spk-g-retrato', title: 'Retrato en el auditorio' },
+  { photo: 'spk-g-publico', title: 'Frente al auditorio' },
   { photo: 'spk-g-auditorio', title: 'Durante una charla' },
   { photo: 'spk-g-ecosistema', title: 'Junto al atril' },
   { photo: 'spk-g-atril', title: 'Presentando' },
-  { photo: 'spk-g-perfil', title: 'De perfil en el atril' },
+  { photo: 'spk-g-ecosistema-grupo', title: 'Con el equipo de un encuentro' },
 ];
 
 /**
