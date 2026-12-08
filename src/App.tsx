@@ -1,5 +1,6 @@
 import { SocialLinks } from './components/SocialLinks';
-import { GeraldineLogo } from './components/BrandLogo';
+import { GeraldineLogo, ServiceBrandLink } from './components/BrandLogo';
+import { VideoSlot } from './components/VideoSlot';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -20,14 +21,15 @@ import { RadioSponsorLandingPage } from './components/RadioSponsorLandingPage';
 import { ResilientImage } from './components/ResilientImage';
 import { ServiceDetailTemplate } from './components/ServiceDetailTemplate';
 import { SobreMiPage } from './components/SobreMiPage';
-import { BlogPage, ContactoPage, SpeakerPage } from './components/SpeakerBlogContactoPages';
+import { ContactoPage, SpeakerPage } from './components/SpeakerBlogContactoPages';
+import { BlogCard, BlogPage, BlogPostPage } from './components/BlogPages';
 import { HeroSlider } from './components/HeroCarousel';
 import { FloatingActions } from './components/FloatingActions';
 import { AvisoPrioritario } from './components/AvisoPrioritario';
 import { BookPage } from './components/BookPage';
 import { LegalPage } from './components/LegalPage';
 import { ESCUELA_CARDS, RoutePath, SERVICE_DETAILS, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
-import { latestPosts } from './data/blogPosts';
+import { latestPosts, postBySlug } from './data/blogPosts';
 import { withBase, stripBase } from './lib/base';
 
 const MARQUEE_ITEMS = [
@@ -43,6 +45,14 @@ const MARQUEE_ITEMS = [
  * Correcciones mínimas pendientes de su aprobación: «pasó, compró» (decía «pasó compro») y «Quiero» (decía «Quiere»).
  * Falta el 4.º punto («Me da pudor salir a vender y…»): quedó cortado en la captura; no se completa por ella.
  */
+// Texto de Geraldine (v2, 7-dic-2026): «La respuesta está en su retina emprendedora, habilidad que te permitirá:».
+const RETINA_BENEFICIOS = [
+  'Generar una conexión auténtica y genuina.',
+  'Identificar el problema REAL de tu cliente.',
+  'Establecer una relación de confianza que permite cerrar más ventas.',
+  'Detectar oportunidades de negocio.',
+];
+
 const MISION_DICHOS = [
   'Me interesa recuperar al cliente que pasó, compró y volvió más.',
   'Quiero mejorar el rango de mis ventas.',
@@ -125,6 +135,10 @@ function normalizePath(pathname: string): RoutePath {
   if (VALID_ROUTES.includes(cleaned as RoutePath)) {
     return cleaned as RoutePath;
   }
+  // Artículos del blog: /blog/<slug>. Un slug que no existe llega igual y la página muestra un aviso amable.
+  if (/^\/blog\/[^/]+$/.test(cleaned)) {
+    return cleaned as RoutePath;
+  }
   return '/';
 }
 
@@ -172,7 +186,9 @@ export default function App() {
       '/terminos': 'Términos y condiciones',
       '/contacto': 'Contacto',
     };
-    document.title = `${titles[activeRoute]} | Geraldine Manríquez — Aprende a Emprender`;
+    const articulo = activeRoute.startsWith('/blog/') ? postBySlug(activeRoute.slice('/blog/'.length)) : undefined;
+    const titulo = articulo?.title ?? (titles as Record<string, string | undefined>)[activeRoute] ?? 'Blog';
+    document.title = `${titulo} | Geraldine Manríquez — Aprende a Emprender`;
 
     if (previousRouteRef.current !== activeRoute) {
       window.requestAnimationFrame(() => {
@@ -263,7 +279,7 @@ export default function App() {
     { label: 'Escuela', route: '/escuela', matchPrefix: '/escuela' },
     { label: 'Radio', route: '/radio' },
     { label: 'Speaker', route: '/speaker' },
-    { label: 'Blog', route: '/blog' },
+    { label: 'Blog', route: '/blog', matchPrefix: '/blog' },
     { label: 'Sobre Mí', route: '/sobre-mi' },
     { label: 'Libro', route: '/libro' },
     { label: 'Contacto', route: '/contacto' },
@@ -417,7 +433,8 @@ export default function App() {
 
         {activeRoute === '/speaker' && <SpeakerPage onNavigate={navigateTo} />}
 
-        {activeRoute === '/blog' && <BlogPage />}
+        {activeRoute === '/blog' && <BlogPage onNavigate={navigateTo} />}
+        {activeRoute.startsWith('/blog/') && <BlogPostPage slug={activeRoute.slice('/blog/'.length)} onNavigate={navigateTo} />}
 
         {activeRoute === '/libro' && <BookPage />}
 
@@ -522,6 +539,10 @@ export default function App() {
                       ))}
                     </ul>
                   </div>
+                  {/* Frase de empatía pedida por Geraldine (v2, 7-dic-2026): texto suyo, literal. */}
+                  <p className="mt-8 font-editorial text-xl sm:text-2xl italic leading-snug text-[#E4D3A3]" style={{ textWrap: 'balance' }}>
+                    Esto también me pasó a mí… y por mucho más tiempo del que me gustaría admitir.
+                  </p>
                 </div>
               </div>
             </section>
@@ -590,22 +611,22 @@ export default function App() {
                       </h2>
                     </blockquote>
 
+                    {/* Texto de presentación enviado por Geraldine (v2, 7-dic-2026), el mismo de su sitio anterior.
+                        Correcciones mínimas a aprobar: espacio tras «servicio.» y tilde en «líneas». */}
                     <div className="space-y-4 text-base sm:text-lg text-[#323530] leading-relaxed max-w-[65ch]">
+                      <p className="font-semibold text-[#171A17]">¡Hola! Soy Geraldine Manríquez Plaza</p>
                       <p>
-                        La mayoría de los emprendedores, terapeutas, coaches y profesionales
-                        independientes comete el mismo tropiezo sin notarlo: cuando les preguntan
-                        qué hacen, describen su herramienta, su diploma o las características
-                        técnicas de su sesión.
+                        Hasta que activé mi <strong className="font-semibold text-[#171A17]">Retina Emprendedora</strong> y
+                        aprendí a mirar con intención, a escuchar con empatía y a hablarle con las palabras que realmente
+                        conectan, logré captar la atención de mi cliente. Desde entonces, las ventas dejaron de sentirse
+                        forzadas y se transformaron en un verdadero acto de servicio.
                       </p>
                       <p>
-                        <strong className="font-semibold text-[#171A17]">
-                          La Retina Emprendedora
-                        </strong>{' '}
-                        es el método con el que entrenamos tu mirada comercial para observar y
-                        escuchar exactamente cómo tu cliente nombra lo que le duele. Cuando dejas
-                        de recitar tu solución y aprendes a estructurar tu mensaje desde las
-                        palabras reales de tu cliente, vender deja de sentirse incómodo y se
-                        transforma en una conversación natural de ayuda.
+                        Como fundadora de Aprende a Emprender, empresa de formación que a través de sus 3 líneas de acción
+                        activas, enseño a personas emprendedoras a crear experiencias que impactan, vender sin presionar y
+                        generar conexiones en encuentros de networking. Porque cuando logras llegar, conectar y atraer desde
+                        lo auténtico, no solo vendes: haces que tus clientes vuelvan, te recomienden y se conviertan en los
+                        mejores promotores de tu marca.
                       </p>
                     </div>
 
@@ -661,6 +682,72 @@ export default function App() {
               </div>
             </section>
 
+            {/* LOGOS DE LAS TRES LÍNEAS: cada uno lleva a su página (pedido de Geraldine, v2). */}
+            <section aria-labelledby="lineas-title" className="py-12 lg:py-16 border-b border-[#DEDAD0] bg-[var(--color-surface)]">
+              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+                <h2 id="lineas-title" className="text-center font-editorial text-2xl sm:text-3xl text-[#171A17]">
+                  Tres líneas de acción de Aprende a Emprender
+                </h2>
+                <ul className="mt-8 flex flex-wrap items-start justify-center gap-8 sm:gap-14">
+                  {([
+                    { service: 'escuela', route: '/escuela', label: 'Escuela de Ventas' },
+                    { service: 'speaker', route: '/speaker', label: 'Speaker y Eventos' },
+                    { service: 'radio', route: '/radio', label: 'Radio' },
+                  ] as const).map((linea) => (
+                    <li key={linea.service}>
+                      <ServiceBrandLink service={linea.service} label={linea.label} onNavigate={() => navigateTo(linea.route)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            {/* ¿TE HAS PREGUNTADO…? + VIDEO + «¿POR QUÉ MI NEGOCIO NO CRECE…?» (textos de Geraldine, v2; su botón de diagnóstico queda pendiente). */}
+            <section aria-labelledby="pregunta-title" className="py-16 lg:py-24 border-b border-[#DEDAD0] bg-[var(--color-paper)]">
+              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+                <h2
+                  id="pregunta-title"
+                  className="mx-auto max-w-[32ch] text-center font-editorial text-3xl sm:text-4xl lg:text-5xl leading-[1.15] text-[#171A17]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  ¿Te has preguntado cómo algunas personas emprendedoras atraen clientes con tanta facilidad?
+                </h2>
+
+                <div className="mx-auto mt-10 max-w-4xl">
+                  <VideoSlot title="Video: lo que hago, en pocas palabras" />
+                </div>
+
+                <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+                  <div>
+                    <h3 className="font-editorial text-2xl sm:text-3xl italic text-[#171A17]">¿Por qué mi negocio no crece si hago de todo?</h3>
+                    <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#323530]">
+                      Hacer de todo no significa avanzar. Muchas personas invierten tiempo en tareas urgentes, pero dejan de
+                      lado las acciones que realmente impulsan el crecimiento del negocio.
+                    </p>
+                    <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#323530]">
+                      Yo te acompaño a recuperar el enfoque y convertir tu esfuerzo en resultados.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-base sm:text-lg leading-relaxed text-[#323530]">
+                      La respuesta está en su <strong className="font-semibold text-[#171A17]">retina emprendedora</strong>,
+                      habilidad que te permitirá:
+                    </p>
+                    <ul className="mt-5 space-y-3">
+                      {RETINA_BENEFICIOS.map((beneficio) => (
+                        <li key={beneficio} className="flex items-start gap-3 text-base sm:text-lg font-semibold leading-snug text-[#171A17]">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-fill)] text-[#171A17]">
+                            <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+                          </span>
+                          <span>{beneficio}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             {/* 5. SECCIÓN OSCURA "¿CÓMO TRABAJO?" EN 3 COLUMNAS */}
             <section
               id="escuela"
@@ -692,7 +779,7 @@ export default function App() {
                     <div>
                       <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
                         <ResilientImage
-                          {...photo('home-card-escuela')}
+                          {...photo('esc-aula-card')}
                           sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
                           loading="lazy"
                           decoding="async"
@@ -750,7 +837,7 @@ export default function App() {
                         </div>
 
                         {/* Item 3: Vender sin Vender */}
-                        <div>
+                        <div className="pb-5 border-b border-[#26332B]">
                           <div className="flex items-baseline justify-between gap-2 mb-1">
                             <button
                               type="button"
@@ -764,6 +851,22 @@ export default function App() {
                             Curso grupal intensivo + 30 días de acompañamiento por WhatsApp.
                           </p>
                           <p className="font-tabular text-xs text-[#E6E2D8]">Próxima cohorte: fecha por confirmar</p>
+                        </div>
+
+                        {/* Item 4: Conexiones que Conectan (es parte de la Escuela, v2 de Geraldine) */}
+                        <div>
+                          <div className="flex items-baseline justify-between gap-2 mb-1">
+                            <button
+                              type="button"
+                              onClick={() => navigateTo('/escuela/conexiones-que-conectan')}
+                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
+                            >
+                              Conexiones que Conectan →
+                            </button>
+                          </div>
+                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
+                            Taller de Networking presencial en Concepción. Revisa los detalles en su ficha.
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -788,7 +891,7 @@ export default function App() {
                     <div>
                       <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-[#2C3A32] bg-[#121A16]">
                         <ResilientImage
-                          {...photo('home-card-speaker')}
+                          {...photo('spk-auditorio-card')}
                           sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 92vw"
                           loading="lazy"
                           decoding="async"
@@ -811,8 +914,8 @@ export default function App() {
                       </p>
 
                       <div className="space-y-5 border-t border-[#2C3A32] pt-5">
-                        {/* Sub-item 1: Relatorías y Conferencias */}
-                        <div className="pb-5 border-b border-[#26332B]">
+                        {/* Relatorías y Conferencias («Conexiones que Conectan» pasó a Escuela, pedido de Geraldine v2) */}
+                        <div>
                           <div className="flex items-baseline justify-between gap-2 mb-1">
                             <button
                               type="button"
@@ -826,22 +929,6 @@ export default function App() {
                             Conferencias sobre <strong>Problema Real del Cliente</strong>,{' '}
                             <strong>Experiencia del Cliente</strong> y{' '}
                             <strong>Ruta Emprendedora</strong>.
-                          </p>
-                        </div>
-
-                        {/* Sub-item 2: Conexiones que Conectan */}
-                        <div>
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <button
-                              type="button"
-                              onClick={() => navigateTo('/escuela/conexiones-que-conectan')}
-                              className="inline-flex min-h-11 items-center font-semibold text-base text-[#F4F1EA] hover:text-[var(--color-accent-fill)] text-left transition-colors cursor-pointer"
-                            >
-                              Conexiones que Conectan →
-                            </button>
-                          </div>
-                          <p className="text-sm text-[#B6B2A8] mb-2 leading-relaxed">
-                            Taller de Networking presencial en Concepción. Revisa los detalles en su ficha.
                           </p>
                         </div>
                       </div>
@@ -1014,12 +1101,7 @@ export default function App() {
                   <button type="button" onClick={() => navigateTo('/blog')} className="min-h-11 text-sm font-semibold text-[var(--color-accent-strong)] hover:underline">Ver todos los artículos →</button>
                 </div>
                 <div className="grid gap-5 md:grid-cols-3">
-                  {latestPosts(3).map((post) => <article key={post.slug} className="p-5 sm:p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
-                    <p className="font-tabular text-xs text-[var(--color-muted)] mb-3">{new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium' }).format(new Date(post.date))}</p>
-                    <h3 className="font-editorial text-xl text-[var(--color-ink)] leading-snug mb-3">{post.title}</h3>
-                    <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-5">{post.excerpt}</p>
-                    <a href={post.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-accent-strong)] hover:underline">Leer artículo <ArrowUpRight className="ml-1 w-4 h-4" aria-hidden="true" /></a>
-                  </article>)}
+                  {latestPosts(3).map((post) => <BlogCard key={post.slug} post={post} onNavigate={navigateTo} />)}
                 </div>
               </div>
             </section>

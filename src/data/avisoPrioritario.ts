@@ -24,7 +24,7 @@ export interface AvisoPrioritario {
 
 export const AVISO_PRIORITARIO: AvisoPrioritario = {
   activo: true,
-  id: 'ejemplo-2026-11',
+  id: 'ejemplo-2026-12',
   titulo: 'Escuela de Ventas',
   texto: 'Revisa los programas de la Escuela de Ventas y sus próximas fechas.',
   cta: { label: 'Más información', route: '/escuela' },

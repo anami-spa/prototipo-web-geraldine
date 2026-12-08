@@ -80,6 +80,30 @@ FOTOS=(
   "libro-c-firma-pila|Fotos Libro/IMG_4716.JPG|4:3|0.55|0.62|640,1000|140"
   "libro-c-escalinatas|Fotos Libro/IMG_3821.PNG|4:3|0.50|0.36|640,1000|140"
   "libro-c-mesa-libros|Fotos Libro/7843284c-4872-4c87-9823-11c154f25df5.jpg|4:3|0.50|0.33|640,960|130"
+  # --- Fase E · revisión v2 (dic-2026): Geraldine con personas (aula, auditorio, mesa de trabajo, networking) ---
+  "home-hero-mentoring|Fotos_marca personal/1481d3cb-aa8f-4317-9440-a56d3b6126b6.JPG|3:4*0.85|0.42|0.40|600,1200|200"
+  "esc-aula-card|Fotos_marca personal/DSC_0287.JPG|16:9*0.6|0.52|0.50|640,1280|150"
+  "esc-aula-hero|Fotos_marca personal/DSC_0287.JPG|4:5*0.6|0.52|0.50|600,1200|220"
+  "spk-auditorio-card|Conferencias/DSC00261.JPG|16:9|0.45|0.25|640,1280|150"
+  "esc-diagnostica-mesa|Fotos_marca personal/DSC_0073.JPG|16:9|0.40|0.45|640,1280|150"
+  "esc-narrativa-mesa|Fotos_marca personal/DSC_0158.jpg|16:9|0.55|0.40|640,1280|150"
+  "esc-vender-aula|Conferencias/DSC00235.JPG|16:9*0.85|0.62|0.55|640,1280|150"
+  "esc-conexiones-red|Fotos_marca personal/d8238076-592c-43f8-9fd9-2bd61de4772c.JPG|16:9|0.50|0.45|640,1280|150"
+  "esc-galeria-recorrido|Conferencias/DSC00225.JPG|4:3|0.35|0.50|640,1000|140"
+  "esc-galeria-equipo|Fotos_marca personal/IMG_7906.JPG|4:3|0.50|0.50|640,1000|140"
+  "esc-galeria-rediversas|Fotos_marca personal/DSC_0024.JPG|4:3|0.50|0.50|640,1000|140"
+  "esc-galeria-panel|Fotos_marca personal/28d7d646-26e4-44cc-8d57-f29266da5db1.JPG|4:3*0.9|0.40|0.35|640,1000|140"
+  "spk-g-publico|Conferencias/DSC00250.JPG|4:3|0.50|0.50|640,1200|200"
+  "spk-g-ecosistema-grupo|Fotos_marca personal/IMG_7907.JPG|4:3|0.50|0.50|640,1200|200"
+  # --- Fase F · portadas del blog (imágenes destacadas de sus 4 artículos en geraldinemanriquez.com): tarjeta 4:3 y cabecera 4:5 ---
+  "blog-1-card|Blog/blog-1-emprender-o-sobrevivir.jpg|4:3|0.50|0.35|640,960|130"
+  "blog-1-cover|Blog/blog-1-emprender-o-sobrevivir.jpg|4:5|0.50|0.40|600,1200|200"
+  "blog-2-card|Blog/blog-2-poder-de-ser-mujer.jpg|4:3|0.50|0.32|640,960|130"
+  "blog-2-cover|Blog/blog-2-poder-de-ser-mujer.jpg|4:5|0.50|0.38|600,1200|200"
+  "blog-3-card|Blog/blog-3-fuerza-de-voluntad.jpg|4:3|0.50|0.52|640,960|130"
+  "blog-3-cover|Blog/blog-3-fuerza-de-voluntad.jpg|4:5|0.50|0.52|600,1200|200"
+  "blog-4-card|Blog/blog-4-metas.jpg|4:3|0.72|0.45|640,960|130"
+  "blog-4-cover|Blog/blog-4-metas.jpg|4:5|0.72|0.45|600,1200|200"
 )
 
 [[ -d "$GERALDINE_FOTOS_DIR" ]] || { echo "ERROR: no existe GERALDINE_FOTOS_DIR='$GERALDINE_FOTOS_DIR'" >&2; exit 1; }

@@ -198,6 +198,104 @@ export const PHOTOS = {
     alt: 'Geraldine Manríquez junto a una baranda frente a un río, con blazer negro, mirando hacia un lado.',
     permiso: 'propia',
   },
+  // --- Fase E · revisión v2 (dic-2026): Geraldine con personas ---
+  // El permiso de terceros reconocibles lo asume Geraldine como dueña de las fotos (decisión de Cristian, 7-dic-2026).
+  'home-hero-mentoring': {
+    alt: 'Geraldine Manríquez de pie, hablando con un micrófono ante un grupo, frente a un panel de un encuentro de mentoría.',
+    permiso: 'condicional', // panel con marcas de terceros (Banco de Chile, Red de Mentores)
+  },
+  'esc-aula-card': {
+    alt: 'Geraldine Manríquez de pie al frente de una sala con mesas de trabajo y participantes sentadas.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-aula-hero': {
+    alt: 'Geraldine Manríquez habla con micrófono al frente de una sala, con participantes en mesas de trabajo.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'spk-auditorio-card': {
+    alt: 'Geraldine Manríquez, de espaldas, señala con el brazo extendido a un auditorio lleno de asistentes.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-diagnostica-mesa': {
+    alt: 'Geraldine Manríquez toma notas en una mesa de trabajo rodeada de participantes.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-narrativa-mesa': {
+    alt: 'Geraldine Manríquez conversa con otra persona en una mesa de trabajo, en una sala de formación.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-vender-aula': {
+    alt: 'Geraldine Manríquez recorre las mesas con un micrófono, entre asistentes sentados.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-conexiones-red': {
+    alt: 'Geraldine Manríquez sonríe y saluda con la mano levantada en un encuentro con más personas.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-galeria-recorrido': {
+    alt: 'Geraldine Manríquez, con micrófono en mano, habla con una persona del público durante una actividad.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-galeria-equipo': {
+    alt: 'Geraldine Manríquez posa sonriente con un grupo de personas con camisetas moradas en un stand de feria.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-galeria-rediversas': {
+    alt: 'Geraldine Manríquez posa con un grupo de personas frente a un panel de la red Rediversas.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'esc-galeria-panel': {
+    alt: 'Geraldine Manríquez sentada entre el público, atenta a un panel en una sala llena.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'spk-g-publico': {
+    alt: 'Geraldine Manríquez, de espaldas, en un escenario frente a un auditorio con mesas.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'spk-g-ecosistema-grupo': {
+    alt: 'Geraldine Manríquez en una foto grupal con un equipo de personas con camisetas moradas en un stand.',
+    permiso: 'condicional', // personas reconocibles: consentimiento a cargo de Geraldine
+  },
+  'blog-1-card': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-1-cover': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-2-card': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-2-cover': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-3-card': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-3-cover': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-4-card': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
+  'blog-4-cover': {
+    alt: '',
+    decorative: true, // el texto alternativo lo da el artículo (BlogPost.coverAlt)
+    permiso: 'propia',
+  },
 } satisfies Record<string, PhotoMeta>;
 
 export type PhotoId = keyof typeof PHOTOS;

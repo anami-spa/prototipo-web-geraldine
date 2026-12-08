@@ -100,7 +100,7 @@ export function AvisoPrioritario({ enabled, onNavigate }: AvisoPrioritarioProps)
       onClick={(event) => {
         if (event.target === dialogRef.current) cerrar();
       }}
-      className="w-full max-w-md rounded-sm border border-[var(--color-border)] bg-[var(--color-paper)] p-0 text-[var(--color-ink)] shadow-xl backdrop:bg-black/50 max-sm:mb-0 max-sm:mt-auto max-sm:max-w-none max-sm:rounded-b-none"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm border border-[var(--color-border)] bg-[var(--color-paper)] p-0 text-[var(--color-ink)] shadow-xl backdrop:bg-black/50"
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">

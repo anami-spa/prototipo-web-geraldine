@@ -2,9 +2,18 @@ import { ServiceBrand } from './BrandLogo';
 import React from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { ESCUELA_CARDS, RoutePath } from '../data/siteContent';
-import { photo } from '../data/photos';
+import { photo, type PhotoId } from '../data/photos';
+import { ScrollCarousel } from './ScrollCarousel';
 import { ResilientImage } from './ResilientImage';
 import { VideoTestimonialsCarousel } from './VideoTestimonialsCarousel';
+
+// Fotos de Geraldine con personas, para mostrar el contexto en que se hace el trabajo (pedido de Cristian, 7-dic-2026).
+const GALERIA_FORMACION: { photo: PhotoId; caption: string }[] = [
+  { photo: 'esc-galeria-recorrido', caption: 'Recorriendo las mesas' },
+  { photo: 'esc-galeria-panel', caption: 'Escuchando a otras voces' },
+  { photo: 'esc-galeria-rediversas', caption: 'Con la red Rediversas' },
+  { photo: 'esc-galeria-equipo', caption: 'Con un equipo en terreno' },
+];
 
 interface EscuelaCatalogPageProps {
   onNavigate: (route: RoutePath) => void;
@@ -33,7 +42,7 @@ export function EscuelaCatalogPage({ onNavigate }: EscuelaCatalogPageProps) {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-sm border border-[#D4CFC3] bg-[#EAE6DC] aspect-[4/5] max-w-sm mx-auto lg:max-w-none">
               <ResilientImage
-                {...photo('escuela-hero')}
+                {...photo('esc-aula-hero')}
                 sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 90vw"
                 fetchPriority="high"
                 decoding="async"
@@ -42,6 +51,31 @@ export function EscuelaCatalogPage({ onNavigate }: EscuelaCatalogPageProps) {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-20 border-b border-[#DEDAD0]" aria-labelledby="formacion-terreno-title">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+          <h2 id="formacion-terreno-title" className="font-editorial text-3xl sm:text-4xl mb-8">
+            Formación en terreno
+          </h2>
+          <ScrollCarousel label="Fotos de actividades de formación">
+            {GALERIA_FORMACION.map((item) => (
+              <figure key={item.photo}>
+                <div className="aspect-[4/3] overflow-hidden rounded-sm border border-[#D5CFC2] bg-[#EAE6DC]">
+                  <ResilientImage
+                    {...photo(item.photo)}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 86vw"
+                    loading="lazy"
+                    decoding="async"
+                    fallbackTitle={item.caption}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm font-medium">{item.caption}</figcaption>
+              </figure>
+            ))}
+          </ScrollCarousel>
         </div>
       </section>
 
