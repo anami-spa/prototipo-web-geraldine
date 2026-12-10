@@ -40,7 +40,7 @@ import { FloatingActions } from './components/FloatingActions';
 import { AvisoPrioritario } from './components/AvisoPrioritario';
 import { BookPage } from './components/BookPage';
 import { LegalPage } from './components/LegalPage';
-import { ESCUELA_CARDS, RoutePath, SERVICE_DETAILS, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
+import { ESCUELA_CARDS, HOME_VIDEO, RoutePath, SERVICE_DETAILS, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
 import { latestPosts, postBySlug } from './data/blogPosts';
 import { testimoniosActivos } from './data/testimonials';
 import { ScrollCarousel } from './components/ScrollCarousel';
@@ -750,7 +750,7 @@ export default function App() {
                 </h2>
 
                 <div className="mx-auto mt-10 max-w-4xl">
-                  <VideoSlot title="Video: lo que hago, en pocas palabras" />
+                  <VideoSlot title={HOME_VIDEO.title} youtubeId={HOME_VIDEO.youtubeId} />
                 </div>
 
                 <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">

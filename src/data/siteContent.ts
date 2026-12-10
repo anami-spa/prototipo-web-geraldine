@@ -568,6 +568,12 @@ export const SITE_LINKS = {
   calendario: undefined as string | undefined,
 };
 
+/** Video horizontal del Home entregado por Cristian el 10-dic-2026 (1 min 12 s, 1080p). El título es el que tiene en el canal de Geraldine. */
+export const HOME_VIDEO = {
+  youtubeId: 'socntHjp_3o',
+  title: 'De no conectar con el cliente ni saber vender, a vender de forma natural sin atosigar ni perseguir.',
+};
+
 export interface HeroSlide {
   id: string;
   kicker: string;
