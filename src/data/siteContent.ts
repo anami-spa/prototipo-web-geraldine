@@ -558,6 +558,8 @@ export const SITE_LINKS = {
   bookBuscalibre: 'https://www.buscalibre.cl/libro-revolucion-emprendedora-como-crear-sin-agotarte-y-liderar-con-proposito/9789566315629/p/68499595',
   // Playlist entregada por Cristian el 29-oct-2026.
   radioYouTubePlaylist: 'https://www.youtube.com/watch?v=eRyexugXTqs&list=PL6Z8t3mS8vaTUDtCw2ocTuCkEFyfUqJ3P',
+  // Canal en vivo, el mismo que Geraldine tiene en su Linktree.
+  radioYouTubeEnVivo: 'https://www.youtube.com/@radiofemeninafm/streams',
   radioListaEsperaForm: 'https://forms.gle/k4d7pQH9irQ3WPee6',
   diagnosticoHubspotForm: 'https://ug7oc.share.hsforms.com/2fbpk6PsRR3eNPipbB2bF8Q',
   radioHorario: 'Lunes, Miércoles y Viernes de 18:00 a 19:00 hrs',

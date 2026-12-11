@@ -1,5 +1,4 @@
 import { EcosistemaLALogo, EcosistemaBiobioLogo, ServiceBrand } from './BrandLogo';
-import { useState } from 'react';
 import {
   ArrowRight,
   Calendar,
@@ -16,7 +15,7 @@ import {
 } from '../data/siteContent';
 import { ResilientImage } from './ResilientImage';
 import { photo } from '../data/photos';
-import { RADIO_EPISODES } from '../data/playlistEpisodes';
+import { RadioArchive } from './RadioArchive';
 import { withBase } from '../lib/base';
 
 const PARTNER_LOGOS = [
@@ -27,9 +26,6 @@ const PARTNER_LOGOS = [
 ];
 
 export function RadioPage({ onNavigate }: { onNavigate: (route: RoutePath) => void }) {
-  const [activeEpisodeId, setActiveEpisodeId] = useState<string | null>(null);
-  const [visibleEpisodes, setVisibleEpisodes] = useState(9);
-
   return (
     <div className="bg-[var(--color-paper)] text-[#171A17]">
       {/* 1. HERO RADIO */}
@@ -70,20 +66,18 @@ export function RadioPage({ onNavigate }: { onNavigate: (route: RoutePath) => vo
 
               <div className="flex flex-wrap gap-3 mb-8">
                 <a
-                  href={SITE_LINKS.radioYouTubePlaylist}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#capitulos"
                   className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#171A17] bg-[var(--color-accent-fill)] hover:bg-[#E3B56C] rounded-sm transition-colors"
                 >
-                  Ver capítulos en YouTube <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  Buscar capítulos <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
-                  href={SITE_LINKS.radioYouTubePlaylist}
+                  href={SITE_LINKS.radioYouTubeEnVivo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm font-semibold text-[#F6F3EC] border border-[#716354] hover:border-[var(--color-accent-fill)] rounded-sm transition-colors"
                 >
-                  Ver playlist en YouTube
+                  Ver en vivo en YouTube
                 </a>
               </div>
 
@@ -179,72 +173,8 @@ export function RadioPage({ onNavigate }: { onNavigate: (route: RoutePath) => vo
         </div>
       </section>
 
-      {/* CAPÍTULOS DEL PROGRAMA */}
-      <section className="py-16 lg:py-20 border-b border-[#DEDAD0]" aria-labelledby="radio-episodes-title">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="max-w-[70ch] mb-8">
-            <h2 id="radio-episodes-title" className="font-editorial text-3xl sm:text-4xl text-[#171A17] mb-3">
-              Capítulos de Aprende a Emprender
-            </h2>
-            <p className="text-base text-[#383B36] leading-relaxed">
-              Revisa los capítulos publicados por Femenina FM en la lista oficial de YouTube.            </p>
-          </div>
-
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#5A5D56]">{RADIO_EPISODES.length} videos de la playlist pública · Títulos publicados por Femenina FM</p>
-            <a href={SITE_LINKS.radioYouTubePlaylist} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4">Ver playlist completa <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-          </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {RADIO_EPISODES.slice(0, visibleEpisodes).map((episode, index) => {
-                  const playing = episode.id === activeEpisodeId;
-                  const validId = /^[\w-]+$/.test(episode.id);
-                  return (
-                    <article key={episode.id} className="bg-[var(--color-surface)] border border-[#D5CFC2] rounded-sm overflow-hidden">
-                      {playing && validId ? (
-                        <iframe
-                          className="aspect-video w-full"
-                          src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(episode.id)}?autoplay=1`}
-                          title={`Reproducción: ${episode.title}`}
-                          loading="lazy"
-                          referrerPolicy="strict-origin-when-cross-origin"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => validId && setActiveEpisodeId(episode.id)}
-                          disabled={!validId}
-                          aria-label={`Reproducir capítulo: ${episode.title}`}
-                          className="relative block w-full aspect-video bg-[#29221E] text-[#F6F3EC] disabled:cursor-not-allowed"
-                        >
-                          <img
-                            src={`https://i.ytimg.com/vi/${encodeURIComponent(episode.id)}/hqdefault.jpg`}
-                            alt=""
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                            <span className="rounded-full bg-[var(--color-accent-fill)] px-4 py-2 text-sm font-semibold text-[#171A17]">
-                              Reproducir capítulo
-                            </span>
-                          </span>
-                        </button>
-                      )}
-                      <div className="p-5">
-                        <p className="font-tabular text-xs text-[var(--color-accent)] mb-2">CAPÍTULO {String(index + 1).padStart(2, '0')}</p>
-                        <h3 className="font-editorial text-xl text-[#171A17]">{episode.title}</h3>
-                        <a href={`https://www.youtube.com/watch?v=${episode.id}&list=PL6Z8t3mS8vaTUDtCw2ocTuCkEFyfUqJ3P`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4">Abrir capítulo en YouTube <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-              {visibleEpisodes < RADIO_EPISODES.length && (
-                <button type="button" onClick={() => setVisibleEpisodes((count) => Math.min(count + 9, RADIO_EPISODES.length))} className="mt-8 min-h-11 rounded-sm border border-[#9B8D75] px-5 py-3 text-sm font-semibold text-[var(--color-accent)]">Mostrar más capítulos</button>
-              )}
-        </div>
-      </section>
+      {/* CAPÍTULOS DEL PROGRAMA: archivo de Geraldine (Linktree) con buscador y filtros */}
+      <RadioArchive />
 
       {/* ALIANZAS DE COLABORACIÓN Y AUSPICIADORES */}
       <section className="py-16 bg-[var(--color-surface-alt)] border-b border-[#DEDAD0]">
