@@ -659,7 +659,7 @@ export function FlowCheckoutBox({
       )}
 
       <details className="mt-8 border-t border-[#2C3A32] pt-5">
-        <summary className="cursor-pointer rounded-sm py-2 text-sm font-semibold text-[var(--color-accent-fill)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-fill)]">
+        <summary className="flex min-h-11 cursor-pointer items-center rounded-sm py-2 text-sm font-semibold text-[var(--color-accent-fill)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-fill)]">
           Así se verá en el panel de Geraldine ({orders.length})
         </summary>
         <div className="mt-4 overflow-x-auto">
