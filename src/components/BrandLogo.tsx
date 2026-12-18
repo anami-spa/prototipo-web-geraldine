@@ -2,10 +2,10 @@ import React, { useId } from 'react';
 import { withBase } from '../lib/base';
 
 // Original client assets, unmodified. Viewboxes omit empty transparent or white margins only.
-export function GeraldineLogo() {
+export function GeraldineLogo({ width = 190, className = 'block max-w-full' }: { width?: number; className?: string } = {}) {
   const titleId = useId();
   return (
-    <svg viewBox="32 197 440 95" width="190" height="41" role="img" aria-labelledby={titleId} className="block max-w-full">
+    <svg viewBox="32 197 440 95" width={width} height={Math.round((width * 95) / 440)} role="img" aria-labelledby={titleId} className={className}>
       <title id={titleId}>Geraldine Manríquez</title>
       <image href={withBase("/images/marca/geraldine.png")} width="500" height="500" />
     </svg>
@@ -61,11 +61,15 @@ export function ServiceBrandLink({ service, label, description, onNavigate }: {
   );
 }
 
-export function EcosistemaBiobioLogo() {
+export function EcosistemaBiobioLogo({ decorative = false }: { decorative?: boolean } = {}) {
   const titleId = useId();
   return (
-    <svg viewBox="987 899 2165 421" width="220" height="43" role="img" aria-labelledby={titleId} className="max-w-full">
-      <title id={titleId}>Ecosistema Biobío</title>
+    <svg viewBox="987 899 2165 421" width="220" height="43"
+      role={decorative ? undefined : 'img'}
+      aria-hidden={decorative || undefined}
+      aria-labelledby={decorative ? undefined : titleId}
+      className="max-w-full">
+      {!decorative && <title id={titleId}>Ecosistema Biobío</title>}
       <image href={withBase("/images/marca/ecosistema-biobio.png")} width="4000" height="2250" />
     </svg>
   );

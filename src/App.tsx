@@ -29,9 +29,9 @@ import {
 import { EscuelaCatalogPage } from './components/EscuelaCatalogPage';
 import { photo } from './data/photos';
 import { RadioPage } from './components/RadioPage';
-import { RadioSponsorLandingPage } from './components/RadioSponsorLandingPage';
 import { ResilientImage } from './components/ResilientImage';
-import { ServiceDetailTemplate } from './components/ServiceDetailTemplate';
+import { LandingRenderer } from './landings/LandingRenderer';
+import { LANDINGS } from './data/landings';
 import { SobreMiPage } from './components/SobreMiPage';
 import { ContactoPage, SpeakerPage } from './components/SpeakerBlogContactoPages';
 import { BlogCard, BlogPage, BlogPostPage } from './components/BlogPages';
@@ -40,7 +40,7 @@ import { FloatingActions } from './components/FloatingActions';
 import { AvisoPrioritario } from './components/AvisoPrioritario';
 import { BookPage } from './components/BookPage';
 import { LegalPage } from './components/LegalPage';
-import { ESCUELA_CARDS, HOME_VIDEO, RoutePath, SERVICE_DETAILS, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
+import { ESCUELA_CARDS, HOME_VIDEO, RoutePath, SITE_CONFIG, SITE_LINKS } from './data/siteContent';
 import { latestPosts, postBySlug } from './data/blogPosts';
 import { testimoniosActivos } from './data/testimonials';
 import { ScrollCarousel } from './components/ScrollCarousel';
@@ -155,16 +155,9 @@ const VALID_ROUTES: RoutePath[] = [
 
 /**
  * Cartas de venta (landing pages): sin menú, sin footer y sin elementos flotantes, solo la llamada a la acción.
- * Los precios viven únicamente aquí (pedido de Geraldine, reunión del 29-oct-2026).
+ * Una ruta es carta si tiene su dato en `src/data/landings/` (los precios viven ahí, pedido de Geraldine del 29-oct-2026).
  */
-const LANDING_ROUTES: RoutePath[] = [
-  '/escuela/diagnostico',
-  '/escuela/narrativa-comercial',
-  '/escuela/vender-sin-vender',
-  '/escuela/conexiones-que-conectan',
-  '/radio/auspicio-pyme',
-  '/radio/auspicio-empresa',
-];
+const isLandingRoute = (route: RoutePath): boolean => route in LANDINGS;
 
 function normalizePath(pathname: string): RoutePath {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
@@ -224,7 +217,8 @@ export default function App() {
     };
     const articulo = activeRoute.startsWith('/blog/') ? postBySlug(activeRoute.slice('/blog/'.length)) : undefined;
     const titulo = articulo?.title ?? (titles as Record<string, string | undefined>)[activeRoute] ?? 'Blog';
-    document.title = `${titulo} | Geraldine Manríquez — Aprende a Emprender`;
+    const landing = LANDINGS[activeRoute];
+    document.title = landing ? landing.seo.titulo : `${titulo} | Geraldine Manríquez — Aprende a Emprender`;
 
     if (previousRouteRef.current !== activeRoute) {
       window.requestAnimationFrame(() => {
@@ -283,7 +277,7 @@ export default function App() {
     setMobileMenuOpen(false);
     // Las cartas de venta se abren en una pestaña aparte para no perder la página de origen (configurable en SITE_CONFIG).
     // Desde otra carta (p. ej. el botón de la ventana emergente no aplica) se navega normal.
-    if (SITE_CONFIG.abrirCartasEnPestanaNueva && LANDING_ROUTES.includes(route) && !LANDING_ROUTES.includes(activeRoute)) {
+    if (SITE_CONFIG.abrirCartasEnPestanaNueva && isLandingRoute(route) && !isLandingRoute(activeRoute)) {
       window.open(withBase(route), '_blank', 'noopener');
       return;
     }
@@ -308,7 +302,7 @@ export default function App() {
     }
   };
 
-  const isLanding = LANDING_ROUTES.includes(activeRoute);
+  const isLanding = isLandingRoute(activeRoute);
 
   const navItems: { label: string; route: RoutePath; matchPrefix?: string }[] = [
     { label: 'Inicio', route: '/' },
@@ -456,16 +450,10 @@ export default function App() {
 
         {activeRoute === '/escuela' && <EscuelaCatalogPage onNavigate={navigateTo} />}
 
-        {(activeRoute === '/escuela/diagnostico' ||
-          activeRoute === '/escuela/narrativa-comercial' ||
-          activeRoute === '/escuela/vender-sin-vender' ||
-          activeRoute === '/escuela/conexiones-que-conectan') && (
-          <ServiceDetailTemplate service={SERVICE_DETAILS[activeRoute]} />
-        )}
+        {/* Cartas de venta (landing): se dibujan desde su dato en src/data/landings/. */}
+        {LANDINGS[activeRoute] && <LandingRenderer key={activeRoute} page={LANDINGS[activeRoute]} />}
 
         {activeRoute === '/radio' && <RadioPage onNavigate={navigateTo} />}
-        {activeRoute === '/radio/auspicio-pyme' && <RadioSponsorLandingPage audience="pyme" />}
-        {activeRoute === '/radio/auspicio-empresa' && <RadioSponsorLandingPage audience="empresa" />}
 
         {activeRoute === '/speaker' && <SpeakerPage onNavigate={navigateTo} />}
 

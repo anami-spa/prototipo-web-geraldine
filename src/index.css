@@ -263,3 +263,49 @@
   .radio-eq span { animation: none; transform: scaleY(0.6); }
   .radio-eq span:nth-child(odd) { transform: scaleY(1); }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Cartas de venta (src/landings). Un solo momento de movimiento: la entrada de la primera pantalla.
+ * Todo parte visible si el navegador no soporta la animación o si se pide menos movimiento.
+ * --------------------------------------------------------------------------------------------- */
+.lp-boton {
+  transition: background-color 160ms ease-out, transform 160ms ease-out, box-shadow 160ms ease-out;
+  box-shadow: 0 1px 0 rgba(23, 26, 23, 0.12), 0 6px 14px -8px rgba(23, 26, 23, 0.45);
+}
+.lp-boton:hover { background-color: #EAD68F; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-boton:hover { transform: translateY(-1px); }
+  .lp-boton:active { transform: translateY(0); }
+  .lp-boton-icono { transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .lp-boton:hover .lp-boton-icono { transform: translateX(3px); }
+}
+
+/* Foco visible sobre las bandas oscuras (el foco global es oscuro y ahí no se vería). */
+.lp-oscuro :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+  box-shadow: 0 0 0 3px var(--color-night);
+}
+
+@keyframes lp-entra {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-entra {
+    animation: lp-entra 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--lp-i, 0) * 90ms);
+  }
+  .lp-entra:nth-child(1) { --lp-i: 0; }
+  .lp-entra:nth-child(2) { --lp-i: 1; }
+  .lp-entra:nth-child(3) { --lp-i: 2; }
+  .lp-entra:nth-child(4) { --lp-i: 3; }
+  .lp-entra:nth-child(5) { --lp-i: 4; }
+  figure.lp-entra { --lp-i: 2; }
+}
+
+/* Selección de texto y color de los controles nativos con la paleta de la marca. */
+.lp-oscuro ::selection { background: #E5CE84; color: #121A16; }
+details > summary { -webkit-tap-highlight-color: transparent; }
+
+/* La barra fija inferior del teléfono no debe tapar el control que recibe el foco con teclado. */
+html:has(.lp-pagina) { scroll-padding-bottom: 6rem; }
