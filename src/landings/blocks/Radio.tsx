@@ -4,7 +4,7 @@ import { EcosistemaBiobioLogo, EcosistemaLALogo } from '../../components/BrandLo
 import { ResilientImage } from '../../components/ResilientImage';
 import { photo } from '../../data/photos';
 import { withBase } from '../../lib/base';
-import { BotonAccion, CorreoVisible, useLanding } from '../context';
+import { BotonAccion, useLanding } from '../context';
 import type { BloqueAlianzas, BloqueAuspiciadores, BloqueGaleria, BloquePlanes, BloquePrograma } from '../types';
 import { Cuerpo, Titulo } from '../ui';
 
@@ -71,43 +71,50 @@ export function Planes({ bloque }: { bloque: BloquePlanes }) {
       <Titulo nivel="h2" serif texto={bloque.titulo} className="mb-6" />
       {bloque.intro && <Cuerpo className="mb-8 max-w-[44rem] text-[var(--color-ink)]! sm:text-xl!">{bloque.intro}</Cuerpo>}
       {bloque.avisosPrecio && bloque.avisosPrecio.length > 0 && (
-        <p className="mb-4 max-w-[44rem] text-base font-semibold leading-snug text-[var(--color-ink)]">{bloque.avisosPrecio.join(' ')}</p>
+        <div className="mb-4 max-w-[44rem] space-y-1">
+          {bloque.avisosPrecio.map((aviso) => (
+            <p key={aviso} className="text-base font-semibold leading-snug text-[var(--color-ink)]">{aviso}</p>
+          ))}
+        </div>
       )}
-      <ul className="divide-y divide-[#D9D1C3] rounded-sm border border-[#D9D1C3] bg-white">
-        {bloque.planes.map((plan) => (
-          <li key={plan.nombre} className="grid gap-5 p-6 sm:p-8 md:grid-cols-12 md:gap-10">
-            <div className="md:col-span-4">
-              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.015em] text-[var(--color-ink)]">{plan.nombre}</h3>
-              <p className="mt-3 text-[2rem] font-semibold leading-none tracking-[-0.02em] tabular-nums text-[var(--color-ink)]">
-                {plan.precio}
-                {plan.periodo && <span className="ml-2 text-base font-normal tracking-normal text-[var(--color-muted)]">{plan.periodo}</span>}
-              </p>
-            </div>
-            <ul className="space-y-2.5 md:col-span-8">
-              {plan.beneficios.map((beneficio) => {
-                // «Plan Conecta.»: el plan anterior queda incluido; se lee como herencia, no como una prestación más.
-                const hereda = /^Plan \p{L}+\.?$/u.test(beneficio.trim());
-                return (
-                  <li
-                    key={beneficio}
-                    className={`flex items-start gap-3 text-[1.0625rem] leading-snug ${hereda ? 'font-semibold text-[var(--color-muted)]' : 'text-[var(--color-ink)]'}`}
-                  >
-                    {hereda ? (
-                      <Plus className="mt-1 h-4 w-4 shrink-0 text-[var(--color-muted)]" strokeWidth={2.75} aria-hidden="true" />
-                    ) : (
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent)]" strokeWidth={2.75} aria-hidden="true" />
-                    )}
-                    {beneficio}
-                  </li>
-                );
-              })}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8 flex flex-col items-start gap-4">
+      <div className="rounded-sm border border-[#D9D1C3] bg-white">
+        {bloque.encabezados && (
+          <div className="sr-only grid-cols-12 gap-10 border-b border-[#D9D1C3] bg-[#F7F3EA] px-8 py-3 text-sm font-semibold text-[var(--color-ink-soft)] md:not-sr-only md:grid">
+            <span className="col-span-3">{bloque.encabezados[0]}</span>
+            <span className="col-span-3">{bloque.encabezados[1]}</span>
+            <span className="col-span-6">{bloque.encabezados[2]}</span>
+          </div>
+        )}
+        <ul className="divide-y divide-[#D9D1C3]">
+          {bloque.planes.map((plan) => (
+            <li key={plan.nombre} className="grid gap-4 p-6 sm:p-8 md:grid-cols-12 md:gap-10">
+              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.015em] text-[var(--color-ink)] md:col-span-3">{plan.nombre}</h3>
+              <p className="text-[2rem] font-semibold leading-none tracking-[-0.02em] tabular-nums text-[var(--color-ink)] md:col-span-3">{plan.precio}</p>
+              <ul className="space-y-2.5 md:col-span-6">
+                {plan.beneficios.map((beneficio) => {
+                  // «Plan Conecta.»: el plan anterior queda incluido; se lee como herencia, no como una prestación más.
+                  const hereda = /^Plan \p{L}+\.?$/u.test(beneficio.trim());
+                  return (
+                    <li
+                      key={beneficio}
+                      className={`flex items-start gap-3 text-[1.0625rem] leading-snug ${hereda ? 'font-semibold text-[var(--color-muted)]' : 'text-[var(--color-ink)]'}`}
+                    >
+                      {hereda ? (
+                        <Plus className="mt-1 h-4 w-4 shrink-0 text-[var(--color-muted)]" strokeWidth={2.75} aria-hidden="true" />
+                      ) : (
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent)]" strokeWidth={2.75} aria-hidden="true" />
+                      )}
+                      {beneficio}
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-8">
         <BotonAccion etiqueta={bloque.etiquetaBoton} className="w-full sm:w-auto" />
-        <CorreoVisible />
       </div>
       <div className="mt-10 max-w-[44rem] space-y-4">
         {bloque.notas.map((nota) => (

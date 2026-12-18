@@ -15,7 +15,7 @@ export const auspicioPyme: LandingPage = {
     descripcion:
       'Programa de radio FM en Radio Femenina de Concepción al servicio de personas emprendedoras de Concepción, Biobío y Arauco.',
   },
-  marca: { servicio: 'radio', nombre: 'Radio · Aprende a Emprender' },
+  marca: { servicio: 'radio', nombre: 'Aprende a Emprender' },
   accion: {
     tipo: 'correo',
     correo: 'hola@geraldinemanriquez.com',
@@ -25,12 +25,12 @@ export const auspicioPyme: LandingPage = {
   bloques: [
     {
       tipo: 'hero',
-      tituloPrevio: 'Aprende a Emprender: ',
+      tituloPrevio: 'Aprende a Emprender',
       titulo: '¡Programa al servicio de personas emprendedoras de Concepción, Biobío y Arauco!',
-      bajada:
-        'En vivo y en directo, de lunes, miércoles y viernes de 18:00 a 19:00 horas por Radio Femenina de Concepción.',
-      datos: ['Auspicio para PyME'],
-      planesDesde: true,
+      bajada: [
+        '🔴 ¡En Vivo y en Directo!',
+        'Lunes-Miércoles-Viernes / 18:00 a 19:00 horas por Radio Femenina de Concepción',
+      ],
       etiquetaBoton: 'Quiero ser auspiciador',
       foto: 'aus-pyme-hero',
       fotoAlt: 'Geraldine Manríquez en el estudio de Radio Femenina 96.7 Concepción, junto a un micrófono.',
@@ -103,35 +103,33 @@ export const auspicioPyme: LandingPage = {
     },
     {
       tipo: 'planes',
-      titulo: 'Planes de auspicio',
+      titulo: 'Planes de Auspicio',
       intro:
         'Mientras que una entrevista estándar de solo 10 minutos cuesta $350.000 + IVA en el mercado, nuestros planes te ofrecen una estrategia publicitaria completa y continua desde solo $170.000.',
+      encabezados: ['Plan', 'Inversión', 'Beneficio clave'],
       planes: [
         {
           nombre: 'Plan Conecta',
           precio: '$170.000',
-          periodo: 'al mes', // PROPUESTA: derivado de «el pago se gestiona de forma mensual y anticipada» (FAQ del sitio real)
           beneficios: [
-            '3 cortinas publicitarias.',
-            '2 historias semanales en redes sociales.',
-            '1 mención interactuada con el invitado.',
+            '3 Cortinas publicitarias.',
+            '2 historias semanales en rrss.',
+            '1 Mención Interactuada con el invitado.',
             'Espacio para concurso quincenal o mensual.',
           ],
         },
         {
           nombre: 'Plan Impacta',
           precio: '$250.000',
-          periodo: 'al mes', // PROPUESTA: derivado de «el pago se gestiona de forma mensual y anticipada» (FAQ del sitio real)
-          beneficios: ['Plan Conecta.', '1 mención en vivo extra.', '1 entrevista mensual en el locutorio de la radio (50 minutos).'],
+          beneficios: ['Plan Conecta.', '1 Mención en vivo extra.', '1 entrevista mensual en el locutorio de la radio (50 minutos)'],
         },
         {
           nombre: 'Plan Lidera',
           precio: '$350.000',
-          periodo: 'al mes', // PROPUESTA: derivado de «el pago se gestiona de forma mensual y anticipada» (FAQ del sitio real)
-          beneficios: ['Plan Impacta.', '1 entrevista extra mensual en el locutorio de la radio (50 minutos).'],
+          beneficios: ['Plan Impacta.', '1 entrevista extra mensual en el locutorio de la radio (50 minutos)'],
         },
       ],
-      avisosPrecio: ['Todos nuestros planes son exentos de IVA.'],
+      avisosPrecio: ['Todos nuestros planes son exentos de IVA'],
       notas: [
         'Además, a partir del Plan Impacta, accedes a una entrevista extendida de 50 minutos, diseñada y proyectada con el nivel y la autoridad de un programa propio para tu marca.',
         'Al activar cualquiera de estos planes, se incluye gráfica, producción y edición de un video comercial colaborativo con tus rrss como auspiciador oficial.',
@@ -143,30 +141,31 @@ export const auspicioPyme: LandingPage = {
       titulo: 'Estructura del programa',
       items: [
         {
-          titulo: 'Formato de alto impacto',
+          titulo: 'Formato de Alto Impacto:',
           descripcion:
             'Se divide en 2 bloques dinámicos de 30 minutos para garantizar la máxima retención de los auditores. Cada bloque cuenta con un invitado, lo que permite una amplitud de audiencia por programa.',
         },
         {
-          titulo: 'Concursos estratégicos',
+          titulo: 'Concursos estratégicos:',
           descripcion:
-            'Espacio exclusivo que lideran las marcas auspiciadoras para que interactúe directamente con la audiencia de Radio Femenina.',
+            'espacio exclusivo que lideran las marcas auspiciadoras para que interactúe directamente con la audiencia de Radio Femenina.',
         },
         {
-          titulo: 'Audio emprendedor',
+          titulo: 'Audio Emprendedor:',
           descripcion:
             'Espacio para que la audiencia presente su emprendimiento. Nos envían su pitch en un audio de 20 segundos al WhatsApp y suenan en la radio.',
         },
         {
-          titulo: 'Panoramas mensuales',
-          descripcion: 'Una vitrina esencial para la agenda del ecosistema, destacando seminarios, ferias y cursos.',
+          titulo: 'Panoramas Mensuales:',
+          descripcion:
+            'Una vitrina esencial para la agenda del ecosistema, destacando seminarios, ferias y cursos.',
         },
       ],
     },
-    { tipo: 'auspiciadores', titulo: 'Auspiciadores oficiales actuales', items: [] },
+    { tipo: 'auspiciadores', titulo: 'Auspiciadores Oficiales Actuales', items: [] },
     {
       tipo: 'faq',
-      titulo: 'Transparencia total: tus dudas resueltas',
+      titulo: 'Transparencia total: Tus dudas resueltas',
       items: [
         {
           pregunta: '¿Cómo mido el impacto o retorno de mi inversión en el programa?',
@@ -176,7 +175,7 @@ export const auspicioPyme: LandingPage = {
         {
           pregunta: '¿Cuándo se realizan los pagos del auspicio?',
           respuesta:
-            'Para tu total tranquilidad y orden financiero, el pago se gestiona de forma mensual y anticipada durante los primeros 5 días de cada mes. Recuerda que todos nuestros planes son 100% exentos de IVA, por lo que el valor que ves es el valor neto final que pagarás, emitiendo tu respectiva factura sin sorpresas de costos extra.', // PROPUESTA: «es el valor neto final es el que pagarás» → «que pagarás»
+            'Para tu total tranquilidad y orden financiero, el pago se gestiona de forma mensual y anticipada durante los primeros 5 días de cada mes. Recuerda que todos nuestros planes son 100% exentos de IVA, por lo que el valor que ves es el valor neto final es el que pagarás, emitiendo tu respectiva factura sin sorpresas de costos extra.',
         },
         {
           pregunta: '¿Cuándo se gestiona la factura?',
@@ -184,7 +183,7 @@ export const auspicioPyme: LandingPage = {
             'Operamos con total transparencia y anticipación. Tu factura se emitirá el último día hábil del mes anterior al periodo de auspicio. El documento se envía directamente a tu correo electrónico para garantizar una gestión contable rápida, ordenada y eficiente.',
         },
         {
-          pregunta: '¿Cuáles son los medios de pago disponibles?',
+          pregunta: '¿Cuáles son medios de Pago disponibles?',
           respuesta:
             'Para tu comodidad y facilidad contable, aceptamos transferencias bancarias directas y pagos seguros con tarjeta de crédito. Una vez coordinado tu plan, te enviaremos los datos de facturación correspondientes para que puedas procesar el pago de la forma que más le acomode a tu negocio.',
         },

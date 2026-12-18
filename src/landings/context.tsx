@@ -38,17 +38,3 @@ export function BotonAccion({ etiqueta, className = '' }: { etiqueta?: string; c
     </a>
   );
 }
-
-/** Cuando la acción es un correo, la dirección se imprime: sin cliente de correo configurado el clic no haría nada. */
-export function CorreoVisible({ className = '' }: { className?: string }) {
-  const { page } = useLanding();
-  if (page.accion.tipo !== 'correo') return null;
-  return (
-    <p className={`text-base text-[var(--color-ink-soft)] ${className}`}>
-      O escríbenos a{' '}
-      <a className="inline-flex min-h-11 items-center font-semibold text-[var(--color-ink)] underline underline-offset-4" href={`mailto:${page.accion.correo}`}>
-        {page.accion.correo}
-      </a>
-    </p>
-  );
-}

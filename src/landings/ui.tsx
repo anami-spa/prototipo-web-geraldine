@@ -70,3 +70,13 @@ export function Lectura({ children, className = '' }: { children: React.ReactNod
 export function Cuerpo({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <p className={`text-[1.0625rem] leading-[1.7] text-[var(--color-ink-soft)] sm:text-lg ${className}`}>{children}</p>;
 }
+
+/** ¿El texto parte con un emoji? Su página los usa como viñeta (✅, 🔹, 🎁): entonces no se dibuja otro ícono. */
+export function empiezaConEmoji(texto: string): boolean {
+  return /^\p{Extended_Pictographic}/u.test(texto.trim());
+}
+
+/** Rótulo para el recuadro de pago: sin emoji, sin asterisco de nota y sin los dos puntos finales. */
+export function rotuloLimpio(texto: string): string {
+  return texto.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s*]+/u, '').replace(/[:\s]+$/, '').trim();
+}

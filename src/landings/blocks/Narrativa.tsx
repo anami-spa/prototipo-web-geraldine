@@ -4,7 +4,7 @@ import { photo } from '../../data/photos';
 import { ResilientImage } from '../../components/ResilientImage';
 import { BotonAccion, useLanding } from '../context';
 import type { BloqueAutora, BloqueCita, BloqueLista, BloquePasos, BloqueTexto, VarianteLista } from '../types';
-import { CONTENEDOR, Cuerpo, Lectura, Titulo } from '../ui';
+import { CONTENEDOR, Cuerpo, empiezaConEmoji, Lectura, Titulo } from '../ui';
 
 /** Texto corrido de la carta: el dolor, la propuesta, la voz de Geraldine. Una columna de lectura. */
 export function Texto({ bloque, oscuro = false }: { bloque: BloqueTexto; oscuro?: boolean }) {
@@ -45,26 +45,31 @@ const ICONOS_LISTA: Record<VarianteLista, React.ReactNode> = {
 /** Lista con su título a un lado: lo que lograrás, lo que evitarás, lo que incluye, situaciones en que se reconoce. */
 export function Lista({ bloque }: { bloque: BloqueLista }) {
   const icono = ICONOS_LISTA[bloque.variante];
+  // En su lista, una línea sin emoji que sigue a otra con emoji es la continuación de ese ítem, no un ítem nuevo.
+  const conEmoji = bloque.items.filter(empiezaConEmoji).length;
+  const continuacion = (item: string) => conEmoji >= 2 && !empiezaConEmoji(item);
   const insignia =
     bloque.variante === 'evita'
       ? 'bg-[#E5DED2] text-[var(--color-ink)]'
       : 'bg-[var(--color-accent-fill)] text-[var(--color-accent-on-fill)]';
   return (
     <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
-      <div className="lg:sticky lg:top-8 lg:col-span-5 lg:self-start">
-        <Titulo nivel="h2" texto={bloque.titulo} />
-        {bloque.intro && <Cuerpo className="mt-5 max-w-[34rem]">{bloque.intro}</Cuerpo>}
-        {bloque.etiquetaBoton && (
-          <div className="mt-8 hidden lg:block">
-            <BotonAccion etiqueta={bloque.etiquetaBoton} />
-          </div>
-        )}
-      </div>
-      <div className="lg:col-span-7">
+      {(bloque.titulo || bloque.intro) && (
+        <div className="lg:sticky lg:top-8 lg:col-span-5 lg:self-start">
+          {bloque.titulo && <Titulo nivel="h2" texto={bloque.titulo} />}
+          {bloque.intro && <Cuerpo className={`${bloque.titulo ? 'mt-5' : ''} max-w-[34rem]`}>{bloque.intro}</Cuerpo>}
+          {bloque.etiquetaBoton && (
+            <div className="mt-8 hidden lg:block">
+              <BotonAccion etiqueta={bloque.etiquetaBoton} />
+            </div>
+          )}
+        </div>
+      )}
+      <div className={bloque.titulo || bloque.intro ? 'lg:col-span-7' : 'lg:col-span-8'}>
         <ul className="divide-y divide-[#D9D1C3] border-y border-[#D9D1C3]">
           {bloque.items.map((item) => (
-            <li key={item} className="flex items-start gap-4 py-4 sm:py-5">
-              {icono ? (
+            <li key={item} className={`flex items-start gap-4 ${continuacion(item) ? '-mt-2 pb-4 pl-9 text-[var(--color-ink-soft)] sm:pb-5' : 'py-4 sm:py-5'}`}>
+              {empiezaConEmoji(item) || continuacion(item) ? null : icono ? (
                 <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${insignia}`}>{icono}</span>
               ) : (
                 <span aria-hidden="true" className="mt-[0.6rem] h-2.5 w-2.5 shrink-0 rounded-full bg-[#BF942E]" />
@@ -125,14 +130,12 @@ export function Pasos({ bloque }: { bloque: BloquePasos }) {
             }
           >
             <span
-              aria-hidden="true"
               className={`font-display font-medium tabular-nums text-[var(--color-accent)] ${conDescripcion ? 'block text-5xl leading-none' : 'w-9 shrink-0 text-3xl leading-none'}`}
             >
               {indice + 1}
             </span>
             <div className={conDescripcion ? 'mt-5' : ''}>
               <h3 className={`font-sans text-xl font-semibold leading-snug tracking-[-0.01em] text-[var(--color-ink)]`}>
-                <span className="sr-only">Paso {indice + 1}: </span>
                 {paso.titulo}
               </h3>
               {paso.descripcion && <Cuerpo className="mt-3">{paso.descripcion}</Cuerpo>}

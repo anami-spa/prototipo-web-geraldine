@@ -3,27 +3,24 @@ import type { LandingPage } from '../../landings/types';
 /**
  * Carta de venta «Conexiones que Conectan» (taller de networking presencial en Concepción).
  * Texto: geraldinemanriquez.com/conexiones-que-conectan (editada por Geraldine el 22-nov-2026, leída el 17-dic-2026).
- * Dos diferencias con su página, anotadas con `PROPUESTA` y pendientes de que ella las apruebe:
- *  - Su sitio todavía dice «11º Taller» y «Miércoles 26 de agosto», una fecha ya pasada: acá el título no lleva número
- *    y la fecha figura «por confirmar».
- *  - Su sitio muestra un video de testimonio de participantes; no se incrusta (consentimiento de las personas que aparecen).
+ * Texto literal del sitio real: se muestra tal cual lo escribió Geraldine (con sus mayúsculas, emojis y erratas).
+ * Si ella quiere cambiarlo, lo hará desde el CMS.
+ * Su página muestra un video de testimonio de participantes: no se incrusta (consentimiento de las personas que aparecen).
  */
 export const conexionesQueConectan: LandingPage = {
   slug: '/escuela/conexiones-que-conectan',
   seo: {
     titulo: 'Conexiones que Conectan · Taller de Networking · Geraldine Manríquez',
-    descripcion: 'Aprende a conectar con intención y a mostrarte con claridad, sin forzar ventas ni conversaciones vacías.',
+    descripcion: 'En Conexiones que Conectan aprenderás a conectar con intención y a mostrarte con claridad, sin forzar ventas ni conversaciones vacías.',
   },
   marca: { servicio: 'networking', nombre: 'Networking · Aprende a Emprender' },
-  accion: { tipo: 'checkout', ancla: 'inscripcion', etiqueta: 'Reservar mi cupo' },
+  accion: { tipo: 'checkout', ancla: 'inscripcion', etiqueta: '¡Quiero reservar mi cupo ahora!' },
   bloques: [
     {
       tipo: 'hero',
-      tituloPrevio: 'Conexiones que Conectan: ',
-      titulo: 'Taller de Networking', // PROPUESTA: el original dice «11º Taller de Networking»
+      titulo: '11º Taller de Networking',
       bajada:
         'En Conexiones que Conectan aprenderás a conectar con intención y a mostrarte con claridad, sin forzar ventas ni conversaciones vacías.',
-      datos: ['Presencial en Concepción', 'De 10:00 a 12:30 horas, con coffee break', 'Fecha por confirmar'],
       mostrarPrecio: true,
       etiquetaBoton: '¡Quiero reservar mi cupo ahora!',
       foto: 'esc-conexiones-red',
@@ -33,9 +30,10 @@ export const conexionesQueConectan: LandingPage = {
       tipo: 'texto',
       titulo: '¿Por qué participar?',
       parrafos: [
+        { texto: 'Dirigido a:', destacado: true },
         {
           texto:
-            'Dirigido a: personas emprendedoras, terapeutas, coaches y profesionales independientes. Incluso, si quieren fortalecer su marca personal.',
+            'Personas emprendedoras, terapeutas, coaches y profesionales independientes. Incluso, si quieren fortalecer su marca personal.',
         },
       ],
     },
@@ -46,7 +44,7 @@ export const conexionesQueConectan: LandingPage = {
       items: [
         'Quiero aprender a conectar con mi cliente.',
         'Necesito hacer redes.',
-        'Siento que tengo mucho más que ofrecer, pero no sé cómo comunicarlo.', // PROPUESTA: «como» → «cómo»
+        'Siento que tengo mucho más que ofrecer, pero no sé como comunicarlo.',
       ],
       fondo: 'claro',
     },
@@ -70,11 +68,11 @@ export const conexionesQueConectan: LandingPage = {
     },
     {
       tipo: 'fechas',
-      titulo: '¿Cuándo y dónde?',
+      titulo: '¿Cuándo y Dónde?',
       items: [
-        { etiqueta: 'Fecha', valor: 'Por confirmar', porConfirmar: true }, // PROPUESTA: su sitio dice «Miércoles 26 de agosto» (ya pasó)
-        { etiqueta: 'Horario', valor: 'De 10:00 a 12:30 horas' },
-        { etiqueta: 'Lugar', valor: 'Concepción' },
+        { valor: '📅 Miércoles 26 de agosto' },
+        { valor: '🕓 De 10:00 a 12:30 horas.' },
+        { valor: '📍 Concepción' },
       ],
     },
     {
@@ -89,16 +87,19 @@ export const conexionesQueConectan: LandingPage = {
       fondo: 'claro',
     },
     {
+      tipo: 'texto',
+      parrafos: [{ texto: '¡¡Se acepta todo medio de pago!!', destacado: true }],
+    },
+    {
       tipo: 'precio-checkout',
       titulo: '¡Reserva tu cupo ahora!',
-      intro: 'Pero ojo, los cupos son limitados, y si no estás ahí, otros estarán haciendo las conexiones que tú necesitas.',
+      intro: '👀 Pero ojo, los cupos son limitados, y si no estás ahí, otros estarán haciendo las conexiones que tú necesitas.',
       nombreServicio: 'Conexiones que Conectan',
-      etiquetaRegular: 'Ticket general',
+      etiquetaRegular: '🎟 Ticket general',
       precioRegular: '$50.000',
-      etiquetaPreferencial: 'Si has participado antes',
+      etiquetaPreferencial: '🎁 Pero si has participado antes',
       precioPreferencial: '$25.000',
-      condicionPreferencial: 'Si has participado antes en Conexiones que Conectan.',
-      notaPago: 'Cupos limitados. Se acepta todo medio de pago.',
+      notaPago: 'Cupos limitados. Todo medio de pago.',
     },
     { tipo: 'cta', texto: '¡Nos vemos en Conexiones que Conectan!', etiquetaBoton: '¡Quiero reservar mi cupo ahora!' },
   ],

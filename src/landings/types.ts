@@ -8,7 +8,7 @@ import type { RoutePath } from '../data/siteContent';
  * Cada `tipo` de bloque tiene un componente en `blocks/` y, en el sitio definitivo, tendrá su equivalente en
  * un bloque de Filament Builder y un parcial Blade (ver la nota «Cartas_Venta_Esquema_CMS» del vault).
  * El texto de cada carta es de Geraldine (sitio geraldinemanriquez.com); las diferencias con el original
- * se anotan en un comentario `// PROPUESTA:` junto al dato.
+ * se hablan con Geraldine y se cambian desde el CMS; el prototipo muestra su texto literal.
  */
 
 /** Qué pasa al pulsar el botón principal de la carta. */
@@ -32,14 +32,13 @@ export interface BloqueHero {
   tipo: 'hero';
   /** Título de la página (h1). */
   titulo: string;
-  /** Texto solo para lectores de pantalla que antecede al título (el nombre del servicio). */
+  /** Línea que su página pone justo antes del título («Sesión de Diagnóstico Comercial:»). Se muestra tal cual. */
   tituloPrevio?: string;
-  bajada?: string;
+  /** Texto bajo el título. Una lista se dibuja en líneas separadas, como en su página. */
+  bajada?: string | string[];
   /** Datos breves bajo el título (duración, formato, horario). El precio sale del bloque `precio-checkout`. */
   datos?: string[];
   mostrarPrecio?: boolean;
-  /** Muestra «Planes desde $X» (el plan más barato del bloque `planes`) en lugar del precio de un checkout. */
-  planesDesde?: boolean;
   /** Si falta, el botón usa la etiqueta de `accion` de la carta. */
   etiquetaBoton?: string;
   foto: PhotoId;
@@ -59,7 +58,8 @@ export type VarianteLista = 'logra' | 'evita' | 'incluye' | 'situaciones' | 'bon
 export interface BloqueLista {
   tipo: 'lista';
   variante: VarianteLista;
-  titulo: string;
+  /** Su página no siempre titula la lista; sin título no se inventa uno. */
+  titulo?: string;
   intro?: string;
   items: string[];
   fondo?: FondoClaro;
@@ -91,8 +91,9 @@ export interface BloqueAutora {
 
 export interface BloqueTestimonios {
   tipo: 'testimonios';
-  titulo: string;
-  items: { texto: string; nombre?: string; detalle: string }[];
+  titulo?: string;
+  /** `texto` va tal cual lo escribió ella, con sus comillas (o sin ellas, si no las puso). */
+  items: { texto: string; nombre?: string; detalle?: string; empresa?: string }[];
   etiquetaBoton?: string;
 }
 
@@ -105,13 +106,16 @@ export interface BloqueGarantia {
 export interface BloqueFechas {
   tipo: 'fechas';
   titulo: string;
-  items: { etiqueta: string; valor: string; porConfirmar?: boolean }[];
+  /** Su página a veces lista solo el dato («📅 Miércoles 26 de agosto»), sin etiqueta. */
+  items: { etiqueta?: string; valor: string; porConfirmar?: boolean }[];
   nota?: string;
+  etiquetaBoton?: string;
 }
 
 export interface BloquePrecioCheckout {
   tipo: 'precio-checkout';
-  titulo: string;
+  /** Su página no siempre titula esta sección. */
+  titulo?: string;
   /** Frase bajo el título, antes de los precios. */
   intro?: string;
   nombreServicio: string;
@@ -119,7 +123,9 @@ export interface BloquePrecioCheckout {
   precioRegular: string;
   etiquetaPreferencial: string;
   precioPreferencial: string;
-  condicionPreferencial: string;
+  condicionPreferencial?: string;
+  /** Línea que antecede a la nota de pago («💳 Métodos de Pago:»). */
+  rotuloPago?: string;
   notaPago?: string;
   incluye?: string[];
 }
@@ -154,7 +160,9 @@ export interface BloquePlanes {
   titulo: string;
   /** Frase sobre la tabla (el ancla de precio). */
   intro?: string;
-  planes: { nombre: string; precio: string; periodo?: string; beneficios: string[] }[];
+  /** Encabezados de su tabla, tal cual («Plan», «Inversión», «Beneficio clave»). */
+  encabezados?: [string, string, string];
+  planes: { nombre: string; precio: string; beneficios: string[] }[];
   /** Condiciones del precio (IVA, comisión): se muestran sobre la tabla, junto a los valores. */
   avisosPrecio?: string[];
   notas: string[];

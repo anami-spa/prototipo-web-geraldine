@@ -3,34 +3,32 @@ import { photo } from '../../data/photos';
 import { ResilientImage } from '../../components/ResilientImage';
 import { BotonAccion, useLanding } from '../context';
 import { SelloServicio } from '../LandingBrandBar';
-import type { BloqueHero, BloquePlanes, LandingBlock } from '../types';
+import type { BloqueHero } from '../types';
 import { Cuerpo, Titulo } from '../ui';
-
-/** El plan más barato de la carta («$170.000» y su periodo), leído del bloque `planes`. */
-function menorPlan(bloques: LandingBlock[]): { precio: string; periodo?: string } | undefined {
-  const planes = bloques.find((b): b is BloquePlanes => b.tipo === 'planes');
-  if (!planes) return undefined;
-  const valor = (precio: string) => Number(precio.replace(/\D/g, ''));
-  const menor = [...planes.planes].sort((a, b) => valor(a.precio) - valor(b.precio))[0];
-  return menor && { precio: menor.precio, periodo: menor.periodo };
-}
 
 /** Primera pantalla: el problema en palabras de la clienta, el precio y la única acción. */
 export function Hero({ bloque }: { bloque: BloqueHero }) {
   const { page, precio } = useLanding();
-  const planDesde = menorPlan(page.bloques);
   return (
     <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-10 lg:pb-20 lg:pt-16">
       <div className="lg:col-span-7">
         <Titulo nivel="h1" texto={bloque.titulo} className="lp-entra" >
-          {bloque.tituloPrevio && <span className="sr-only">{bloque.tituloPrevio}</span>}
+          {bloque.tituloPrevio && (
+            <span className="mb-3 block font-sans text-[1.0625rem] font-semibold normal-case leading-snug tracking-normal text-[var(--color-accent)] sm:text-lg">
+              {bloque.tituloPrevio}
+            </span>
+          )}
           {bloque.titulo}
         </Titulo>
 
         {bloque.bajada && (
-          <Cuerpo className="lp-entra mt-6 max-w-[40rem] text-[1.1875rem] sm:text-xl" >
-            {bloque.bajada}
-          </Cuerpo>
+          <div className="lp-entra mt-6 max-w-[40rem] space-y-2">
+            {(Array.isArray(bloque.bajada) ? bloque.bajada : [bloque.bajada]).map((linea) => (
+              <Cuerpo key={linea} className="text-[1.1875rem] sm:text-xl">
+                {linea}
+              </Cuerpo>
+            ))}
+          </div>
         )}
 
         {bloque.datos && (
@@ -44,27 +42,21 @@ export function Hero({ bloque }: { bloque: BloqueHero }) {
           </ul>
         )}
 
-        {bloque.planesDesde && planDesde && (
-          <p className="lp-entra mt-7 text-base text-[var(--color-ink-soft)]">
-            <span className="mr-1">Planes desde</span>
-            <strong className="text-2xl font-semibold tabular-nums text-[var(--color-ink)]">{planDesde.precio}</strong>
-            {planDesde.periodo && <span className="ml-2">{planDesde.periodo}</span>}
-          </p>
-        )}
-
         {bloque.mostrarPrecio && precio && (
           <div className="lp-entra mt-7">
             <p className="space-y-1 text-base text-[var(--color-ink-soft)]">
-            <span className="block">
-              <strong className="text-2xl font-semibold tabular-nums text-[var(--color-ink)]">{precio.precioRegular}</strong>{' '}
-              {precio.etiquetaRegular}
-            </span>
-            <span className="block">
-              <strong className="text-xl font-semibold tabular-nums text-[var(--color-accent)]">{precio.precioPreferencial}</strong>{' '}
-              {precio.etiquetaPreferencial}
-            </span>
+              <span className="block">
+                {precio.etiquetaRegular}{' '}
+                <strong className="text-2xl font-semibold tabular-nums text-[var(--color-ink)]">{precio.precioRegular}</strong>
+              </span>
+              <span className="block">
+                {precio.etiquetaPreferencial}{' '}
+                <strong className="text-xl font-semibold tabular-nums text-[var(--color-accent)]">{precio.precioPreferencial}</strong>
+              </span>
             </p>
-            <p className="mt-2 max-w-[34rem] text-[0.9375rem] leading-snug text-[var(--color-muted)]">{precio.condicionPreferencial}</p>
+            {precio.condicionPreferencial && (
+              <p className="mt-2 max-w-[34rem] text-[0.9375rem] leading-snug text-[var(--color-muted)]">{precio.condicionPreferencial}</p>
+            )}
           </div>
         )}
 

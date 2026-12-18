@@ -3,7 +3,8 @@ import type { LandingPage } from '../../landings/types';
 /**
  * Carta de venta «Sesión de Diagnóstico Comercial».
  * Texto: geraldinemanriquez.com/diagnostico (página editada por Geraldine el 22-nov-2026, leída el 17-dic-2026).
- * Tildes y erratas corregidas sin cambiar el sentido; cada una está marcada con `PROPUESTA`.
+ * Texto literal del sitio real: se muestra tal cual lo escribió Geraldine (con sus mayúsculas, emojis y erratas).
+ * Si ella quiere cambiarlo, lo hará desde el CMS.
  * Los enlaces de pago reales de su sitio no se usan: el pago de este prototipo es una simulación.
  */
 export const diagnostico: LandingPage = {
@@ -13,16 +14,15 @@ export const diagnostico: LandingPage = {
     descripcion: 'Una sesión 1 a 1 de 60 minutos para identificar el bloqueo exacto que estanca tus ventas.',
   },
   marca: { servicio: 'escuela', nombre: 'Escuela de Ventas · Aprende a Emprender' },
-  accion: { tipo: 'checkout', ancla: 'inscripcion', etiqueta: 'Reservar mi sesión' },
+  accion: { tipo: 'checkout', ancla: 'inscripcion', etiqueta: 'Quiero agendar mi sesión Ahora!' },
   bloques: [
     {
       tipo: 'hero',
       tituloPrevio: 'Sesión de Diagnóstico Comercial: ',
       titulo:
         '¿Cómo identificar el bloqueo exacto que estanca tus ventas en solo 60 minutos, sin seguir improvisando y perdiendo dinero?',
-      datos: ['Sesión 1 a 1 de 60 minutos por Meet', 'Auditoría previa y plan de ruta incluidos'],
       mostrarPrecio: true,
-      etiquetaBoton: 'Reservar mi sesión',
+      etiquetaBoton: 'Quiero agendar mi sesión Ahora!',
       foto: 'esc-diagnostica-mesa',
       fotoAlt: 'Geraldine Manríquez toma notas en una mesa de trabajo rodeada de participantes.',
     },
@@ -31,12 +31,12 @@ export const diagnostico: LandingPage = {
       parrafos: [
         {
           texto:
-            '¿Te imaginas despertarte cada mañana sabiendo exactamente qué paso dar para facturar, en lugar de sentarte frente al computador a adivinar qué hacer para tener clientes?', // PROPUESTA: el original omite los signos de apertura
+            'Te imaginas despertarte cada mañana sabiendo exactamente qué paso dar para facturar, en lugar de sentarte frente al computador a adivinar qué hacer para tener clientes?',
           destacado: true,
         },
         {
           texto:
-            'Es posible que hayas intentado de todo: cambiaste de estrategia, compraste cursos, viste tutoriales, tomaste mentorías, pagaste publicidad Ads… y aun así, nada está resultando como quieres.',
+            'Es posible que hayas intentado de todo: cambiaste de estrategia, compraste cursos, viste tutoriales, tomaste mentorías, pagaste publicidad Ads… y aun así, nada esta resultando como quieres.',
         },
         {
           texto:
@@ -44,7 +44,7 @@ export const diagnostico: LandingPage = {
           destacado: true,
         },
         {
-          texto: 'Y estar tratando de diseñar una estrategia sin saber cuál es el problema que hay que solucionar.', // PROPUESTA: «cual» → «cuál»
+          texto: 'Y estar tratando de diseñar una estrategia sin saber cual es el problema que hay que solucionar.',
         },
         {
           texto:
@@ -78,7 +78,7 @@ export const diagnostico: LandingPage = {
         'Identificar con precisión quirúrgica dónde se está produciendo el bloqueo en tus ventas.',
         'Ordenar tus ideas y clarificar tus prioridades para que sepas qué es importante y qué no puede esperar.',
         'Conocer la hoja de ruta para recuperar la dirección para ir por tus resultados.',
-        'Recuperar la confianza y la claridad, eliminando el estrés de no saber qué hacer y por dónde ir.', // PROPUESTA: «por donde» → «por dónde»
+        'Recuperar la confianza y la claridad, eliminando el estrés de no saber qué hacer y por donde ir.',
       ],
     },
     {
@@ -93,16 +93,16 @@ export const diagnostico: LandingPage = {
       titulo: '¿Cómo funciona el Diagnóstico Comercial?',
       pasos: [
         {
-          titulo: 'Auditoría previa',
+          titulo: 'Auditoría Previa',
           descripcion:
-            'Completas un formulario anamnesis antes de la sesión para conocer dónde estás y hacia dónde quieres ir (sin perder ni un minuto de la videollamada).', // PROPUESTA: «donde» → «dónde»
+            'Completas un formulario anamnesis antes de la sesión para conocer donde estás y hacia donde quieres ir (sin perder ni un minuto de la videollamada).',
         },
         {
-          titulo: 'Sesión de diagnóstico 1 a 1',
+          titulo: 'Sesión de Diagnóstico 1 a 1',
           descripcion: 'Nos reunimos 60 minutos de forma virtual por Meet para desarmar los bloqueos y crear la hoja de ruta.',
         },
         {
-          titulo: 'Plan de ruta',
+          titulo: 'Plan de Ruta',
           descripcion:
             'Te entrego la hoja de ruta clara con los pasos específicos que debes dar para solucionar eso que te está impidiendo avanzar.',
         },
@@ -124,21 +124,22 @@ export const diagnostico: LandingPage = {
       items: [
         {
           texto:
-            'Llegué a la sesión con la cabeza a punto de explotar de tantas ideas y sin saber por dónde empezar. En una hora, Geraldine me mostró el embudo exacto que necesitaba. Una semana después, cerré mi primer consultante.',
+            '«Llegué a la sesión con la cabeza a punto de explotar de tantas ideas y sin saber por donde empezar. En una hora, Geraldine me mostró el embudo exacto que necesitaba. Una semana después, cerré mi primer consultante.»',
           detalle: 'Terapeuta',
         },
         {
           texto:
-            'Estaba agotada de lanzar campañas en redes que no vendían. El diagnóstico me abrió los ojos: el problema no eran mis redes, era mi mensaje.',
+            '«Estaba agotada de lanzar campañas en redes que no vendían. El diagnóstico me abrió los ojos: el problema no eran mis redes, era mi mensaje.»',
           detalle: 'Coach ejecutivo',
         },
         {
           texto:
-            'Me voló la cabeza darme cuenta de que la solución a mi bloqueo estaba frente a mis ojos. Ahora entiendo qué es lo verdaderamente importante para que mi negocio funcione.',
+            '«Me voló la cabeza darme cuenta de que la solución a mi bloqueo estaba frente a mis ojos. Ahora entiendo qué es lo verdaderamente importante para que mi negocio funcione.',
           detalle: 'Coach laboral',
+          empresa: 'Company Name',
         },
       ],
-      etiquetaBoton: '¡También quiero recibir mi diagnóstico!',
+      etiquetaBoton: 'También quiero recibir mi diagnóstico!',
     },
     {
       tipo: 'garantia',
@@ -148,19 +149,19 @@ export const diagnostico: LandingPage = {
     },
     {
       tipo: 'precio-checkout',
-      titulo: 'Reserva tu sesión de Diagnóstico Comercial',
       nombreServicio: 'Diagnóstico Comercial',
-      etiquetaRegular: 'Valor regular',
-      precioRegular: '$67.000', // PROPUESTA: el prototipo decía $50.000 (propuesta de septiembre); su sitio dice $67.000
-      etiquetaPreferencial: 'Precio preferencial',
-      precioPreferencial: '$47.000', // PROPUESTA: el prototipo decía $27.000; su sitio dice $47.000
-      condicionPreferencial: 'Beneficio exclusivo para miembros de: Ecosistema Biobío, Ecosistema LA, Ecosistema Arauco, Rediversas.',
+      etiquetaRegular: 'Valor Regular:',
+      precioRegular: '$67.000',
+      etiquetaPreferencial: '*Precio Preferencial:',
+      precioPreferencial: '$47.000',
+      condicionPreferencial: '*Beneficio exclusivo para miembros de: Ecosistema Biobío, Ecosistema LA, Ecosistema Arauco, Rediversas.',
+      rotuloPago: '💳 Métodos de Pago:',
       notaPago:
-        'Tu pago se realiza de manera 100% segura. Se acepta transferencia electrónica bancaria directa y tarjetas de crédito/débito.',
+        'Tu pago se realiza de manera 100% segura. Se acepta Transferencia Electrónica bancaria directa y tarjetas de crédito/débito.',
     },
     {
       tipo: 'faq',
-      titulo: 'Preguntas frecuentes',
+      titulo: 'Preguntas frecuentes:',
       items: [
         {
           pregunta: '¿Para quién es esta sesión de Diagnóstico Comercial?',
@@ -169,7 +170,7 @@ export const diagnostico: LandingPage = {
         },
         {
           pregunta: '¿Cómo se realiza el pago?',
-          respuesta: 'De manera anticipada y con todo medio de pago: efectivo, transferencia bancaria o tarjeta de crédito.',
+          respuesta: 'De manera anticipada y con todo medio de pago: Efectivo, transferencia bancaria o tarjeta de crédito.',
         },
         { pregunta: '¿Recibo algún comprobante de compra?', respuesta: 'Sí, recibes boleta o factura exenta de IVA.' },
         {
@@ -178,6 +179,6 @@ export const diagnostico: LandingPage = {
         },
       ],
     },
-    { tipo: 'cta', etiquetaBoton: 'Quiero agendar mi sesión ahora' },
+    { tipo: 'cta', etiquetaBoton: 'Quiero agendar mi sesión Ahora!' },
   ],
 };

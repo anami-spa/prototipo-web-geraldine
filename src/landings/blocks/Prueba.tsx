@@ -14,7 +14,7 @@ export function Testimonios({ bloque }: { bloque: BloqueTestimonios }) {
   const largos = bloque.items.some((item) => item.texto.length > 450);
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
-      <Titulo nivel="h2" texto={bloque.titulo} className="mb-10 max-w-[30ch] lg:mb-12" />
+      {bloque.titulo && <Titulo nivel="h2" texto={bloque.titulo} className="mb-10 max-w-[30ch] lg:mb-12" />}
       <div className={largos ? `gap-6 [column-fill:balance] md:columns-2 ${tres ? 'lg:columns-3' : ''}` : `grid gap-6 md:grid-cols-2 ${tres ? 'lg:grid-cols-3' : ''}`}>
         {bloque.items.map((item) => (
           <figure
@@ -22,11 +22,12 @@ export function Testimonios({ bloque }: { bloque: BloqueTestimonios }) {
             className={`flex flex-col rounded-sm border border-[#DDD5C7] bg-white p-6 sm:p-7 ${largos ? 'mb-6 break-inside-avoid' : ''}`}
           >
             <blockquote className="pb-5">
-              <p className="text-[1.0625rem] leading-[1.65] text-[var(--color-ink)] sm:text-lg">«{item.texto}»</p>
+              <p className="text-[1.0625rem] leading-[1.65] text-[var(--color-ink)] sm:text-lg">{item.texto}</p>
             </blockquote>
             <figcaption className="mt-auto border-t border-[#E5DFD3] pt-4 text-base leading-snug">
               {item.nombre && <span className="block font-semibold text-[var(--color-ink)]">{item.nombre}</span>}
-              <span className="block text-[var(--color-muted)]">{item.detalle}</span>
+              {item.detalle && <span className="block text-[var(--color-muted)]">{item.detalle}</span>}
+              {item.empresa && <span className="block text-[var(--color-muted)]">{item.empresa}</span>}
             </figcaption>
           </figure>
         ))}
